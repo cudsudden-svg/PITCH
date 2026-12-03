@@ -12,9 +12,13 @@ import AdminPage from './pages/AdminPage'
 import PlayerCardsPage from './pages/PlayerCardsPage'
 
 const identityStorageKey = 'pitch-player-id'
+const themeStorageKey = 'pitch-theme'
 
 export default function App() {
   const [page, setPage] = useState('home')
+  const [theme, setTheme] = useState(
+    () => window.localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light'
+  )
   const [selectedPlayerId, setSelectedPlayerId] = useState(null)
   const [profilePlayerId, setProfilePlayerId] = useState(null)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -25,6 +29,11 @@ export default function App() {
   const [identityOpen, setIdentityOpen] = useState(
     () => !window.localStorage.getItem(identityStorageKey)
   )
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+    window.localStorage.setItem(themeStorageKey, theme)
+  }, [theme])
 
   useEffect(() => {
     if (!supabase) return
@@ -100,7 +109,7 @@ export default function App() {
   const selectedPlayer = players.find(player => player.id === selectedPlayerId) || null
 
   return (
-    <main className="site">
+    <main className="site" data-theme={theme}>
       <div className="frame">
         <header className="header">
           <div className="menu-icon">
@@ -235,6 +244,23 @@ export default function App() {
             <span className="inner-label">PITCH / CONTROL CENTRE</span>
             <h1>SETTINGS</h1>
             <p>Website preferences and account settings.</p>
+            <section className="theme-setting" aria-labelledby="theme-setting-title">
+              <div>
+                <span className="inner-label">APPEARANCE</span>
+                <h2 id="theme-setting-title">COLOR THEME</h2>
+                <p>Choose the look that works best for you. Your preference is saved on this device.</p>
+              </div>
+              <button
+                type="button"
+                className={`theme-toggle${theme === 'dark' ? ' is-dark' : ''}`}
+                aria-pressed={theme === 'dark'}
+                onClick={() => setTheme(current => current === 'light' ? 'dark' : 'light')}
+              >
+                <span className="theme-toggle-indicator" aria-hidden="true" />
+                <span>{theme === 'dark' ? 'Dark theme' : 'Light theme'}</span>
+                <span className="theme-toggle-state">{theme === 'dark' ? 'ON' : 'OFF'}</span>
+              </button>
+            </section>
             <button onClick={() => navigate('home')}>← BACK HOME</button>
           </section>
         )}

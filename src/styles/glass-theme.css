@@ -1,0 +1,1969 @@
+:root {
+  --ink: #292832;
+  --muted: #696976;
+  --violet: #8058d8;
+  --violet-deep: #6741bd;
+  --aqua: #42aaa4;
+  --rose: #ce789d;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+  --glass-edge: rgba(255, 255, 255, .86);
+  --glass-fill: rgba(255, 251, 252, .67);
+  --glass-shadow: 0 18px 38px rgba(48, 52, 68, .14),
+    0 5px 12px rgba(65, 67, 81, .09),
+    inset 0 2px 0 rgba(255, 255, 255, .9),
+    inset 0 -1px 0 rgba(92, 105, 124, .1);
+}
+
+.site[data-theme='dark'] .admin-stats > div {
+  border: 0;
+  border-right: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.site[data-theme='dark'] .admin-stats > div:last-child {
+  border-right: 0;
+}
+
+.site[data-theme='dark'] .admin-stats > div span {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .admin-stats > div strong {
+  color: #c4a9ff;
+}
+
+body {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(139, 173, 195, .62), transparent 32rem),
+    radial-gradient(ellipse at 25% 7%, rgba(255, 239, 218, .92), transparent 30rem),
+    radial-gradient(ellipse at 55% 100%, rgba(228, 185, 202, .42), transparent 36rem),
+    linear-gradient(120deg, #e8d9d0 0%, #cbd0d1 43%, #8c9aa5 100%);
+}
+
+html,
+body,
+.site,
+.frame,
+.header nav {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+.site::-webkit-scrollbar,
+.frame::-webkit-scrollbar,
+.header nav::-webkit-scrollbar {
+  display: none;
+}
+
+.site {
+  color: var(--ink);
+}
+
+.frame {
+  border: 1px solid rgba(255, 255, 255, .82);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255, 255, 255, .62), transparent 42%),
+    linear-gradient(145deg, rgba(255, 255, 255, .2), rgba(191, 224, 231, .12));
+  box-shadow:
+    0 28px 72px rgba(48, 52, 68, .19),
+    0 8px 18px rgba(65, 67, 81, .1),
+    inset 0 1px 0 rgba(255, 255, 255, .8);
+}
+
+.header {
+  border-bottom: 1px solid rgba(255, 255, 255, .74);
+  background:
+    linear-gradient(120deg, rgba(255, 255, 255, .84), rgba(246, 245, 250, .72) 58%, rgba(227, 242, 242, .72));
+  box-shadow: 0 8px 22px rgba(48, 52, 68, .08), inset 0 1px rgba(255, 255, 255, .96);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+.menu-icon span {
+  background: var(--ink);
+}
+
+.logo,
+.header nav button,
+.season-label {
+  color: var(--ink);
+}
+
+.logo span {
+  color: var(--violet);
+}
+
+.header nav {
+  gap: 8px;
+}
+
+.header nav button {
+  min-height: 36px;
+  padding: 0 13px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  font-size: 11px;
+  font-weight: 700;
+  transition: color .18s ease, background .18s ease, border-color .18s ease;
+}
+
+.header nav button:hover {
+  color: var(--violet-deep);
+  background: rgba(255, 255, 255, .55);
+}
+
+.header nav button.active {
+  border-color: rgba(255, 255, 255, .88);
+  background: linear-gradient(135deg, rgba(178, 141, 247, .92), rgba(138, 94, 232, .94) 58%, rgba(110, 117, 229, .94));
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(116, 76, 204, .18), inset 0 1px rgba(255, 255, 255, .78);
+}
+
+.header nav button.active::after {
+  content: none;
+}
+
+.identity-trigger,
+.settings-trigger {
+  border: 1px solid rgba(255, 255, 255, .86);
+  background: rgba(255, 255, 255, .56);
+  box-shadow: 0 5px 12px rgba(48, 52, 68, .09), inset 0 1px rgba(255, 255, 255, .95);
+  color: var(--ink);
+  transition: background .18s ease, border-color .18s ease, transform .18s ease;
+}
+
+.identity-trigger:hover,
+.settings-trigger:hover {
+  border-color: rgba(128, 88, 216, .5);
+  background: rgba(255, 255, 255, .84);
+}
+
+.settings-dropdown {
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  background: rgba(255, 252, 253, .88);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+
+.settings-menu-label {
+  color: var(--muted);
+}
+
+.settings-dropdown button {
+  border-radius: var(--radius-md);
+  color: var(--ink);
+}
+
+.settings-dropdown button:hover {
+  background: rgba(128, 88, 216, .09);
+}
+
+.settings-dropdown button span {
+  color: var(--muted);
+}
+
+.inner-page {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 80% 6%, rgba(81, 207, 197, .13), transparent 32rem),
+    radial-gradient(ellipse at 10% 25%, rgba(238, 168, 197, .14), transparent 30rem),
+    linear-gradient(145deg, rgba(255, 255, 255, .28), rgba(234, 239, 243, .16));
+}
+
+.inner-page h1,
+.inner-page h2,
+.inner-page h3,
+.inner-page strong {
+  color: var(--ink);
+}
+
+.inner-page p,
+.inner-label {
+  color: var(--muted);
+}
+
+.inner-label {
+  color: var(--muted) !important;
+  letter-spacing: 2px;
+}
+
+.inner-page > button,
+.frame button:not(.leaderboard-podium-slot):not(.leaderboard-row):not(.fifa-card) {
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: var(--radius-pill);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .8), rgba(231, 236, 241, .56));
+  box-shadow: 0 6px 14px rgba(48, 52, 68, .1), inset 0 1px rgba(255, 255, 255, .95);
+  color: var(--ink);
+  transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+.frame button:not(.leaderboard-podium-slot):not(.leaderboard-row):not(.fifa-card):hover:not(:disabled) {
+  border-color: rgba(128, 88, 216, .52);
+  box-shadow: 0 8px 17px rgba(48, 52, 68, .12), inset 0 1px rgba(255, 255, 255, .96);
+}
+
+.frame button:not(.leaderboard-podium-slot):not(.leaderboard-row):not(.fifa-card):active:not(:disabled) {
+  transform: scale(.985);
+}
+
+.frame button:focus-visible,
+.frame a:focus-visible,
+.frame summary:focus-visible,
+.frame input:focus-visible,
+.frame select:focus-visible,
+.frame textarea:focus-visible {
+  outline: 3px solid rgba(128, 88, 216, .72);
+  outline-offset: 3px;
+}
+
+.side-card,
+.settings-dropdown,
+.admin-login,
+.admin-section,
+.admin-stats > div,
+.admin-tab,
+.admin-player,
+.match-player-row,
+.rating-explainer,
+.automatic-rating,
+.matches-empty,
+.rankings-empty,
+.match-card,
+.match-summary > div,
+.rankings-summary > div,
+.rankings-extra-panel,
+.rankings-player-card,
+.player-profile-hero,
+.profile-stat,
+.profile-performance-list,
+.profile-performance,
+.fifa-editor,
+.fifa-message,
+.fifa-empty,
+.fifa-readonly-note,
+.football-pitch-container,
+.identity-dialog {
+  border: 1px solid var(--glass-edge);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .86), transparent 53%),
+    linear-gradient(145deg, rgba(255, 255, 255, .68), rgba(255, 255, 255, .38) 46%, rgba(191, 224, 231, .34)),
+    var(--glass-fill);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .88);
+}
+
+.side-card,
+.settings-dropdown,
+.identity-dialog {
+  -webkit-backdrop-filter: blur(12px) saturate(155%);
+  backdrop-filter: blur(12px) saturate(155%);
+}
+
+.football-pitch-container {
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .88);
+}
+
+.hero-image {
+  background-image:
+    linear-gradient(90deg, rgba(24, 21, 33, .78) 0%, rgba(24, 21, 33, .5) 35%, rgba(24, 21, 33, .17) 69%, rgba(24, 21, 33, .38) 100%),
+    linear-gradient(0deg, rgba(62, 42, 75, .62), transparent 55%),
+    url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1800&q=85');
+}
+
+.vertical-title {
+  color: white;
+  text-shadow: 0 8px 28px rgba(25, 21, 38, .28);
+}
+
+.vertical-title .outline {
+  -webkit-text-stroke-color: rgba(255, 255, 255, .9);
+}
+
+.hero-description p {
+  color: rgba(255, 255, 255, .94);
+  text-shadow: 0 2px 10px rgba(25, 21, 38, .4);
+}
+
+.small-line {
+  background: linear-gradient(90deg, #fff, var(--aqua));
+}
+
+.side-card {
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .96), transparent 53%),
+    linear-gradient(145deg, rgba(255, 255, 255, .8), rgba(241, 238, 250, .65) 55%, rgba(206, 241, 237, .61));
+  color: var(--ink);
+  box-shadow: 0 22px 48px rgba(26, 22, 43, .23), inset 0 2px rgba(255, 255, 255, .95), inset 0 -1px rgba(92, 105, 124, .12);
+  -webkit-backdrop-filter: blur(18px) saturate(175%);
+  backdrop-filter: blur(18px) saturate(175%);
+}
+
+.side-label,
+.side-card h2 {
+  color: var(--ink);
+}
+
+.side-label {
+  letter-spacing: 1.5px;
+}
+
+.side-card p {
+  color: #595968;
+}
+
+.side-card button,
+.matches-empty button,
+.rankings-empty button,
+.identity-admin-link,
+.player-form button,
+.match-toolbar button,
+.save-match-button,
+.admin-login-form button,
+.fifa-save-button,
+.fifa-readonly-note button {
+  border: 1px solid rgba(255, 255, 255, .82);
+  background: linear-gradient(130deg, #b28df7, #8a5ee8 55%, #6e75e5);
+  box-shadow: 0 9px 18px rgba(116, 76, 204, .22), 0 3px 8px rgba(85, 206, 194, .13), inset 0 2px 1px rgba(255, 255, 255, .7), inset 0 -2px 1px rgba(73, 47, 139, .2);
+  color: #fff;
+}
+
+.side-card button span,
+.matches-empty button span,
+.rankings-empty button span,
+.identity-admin-link span {
+  color: inherit;
+}
+
+.hero-bottom {
+  border-top-color: rgba(255, 255, 255, .55);
+  color: rgba(255, 255, 255, .92);
+  text-shadow: 0 1px 6px rgba(25, 21, 38, .3);
+}
+
+.inner-page,
+.hero {
+  animation: soft-rise .36s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.inner-page.matches-page,
+.inner-page.rankings-page,
+.inner-page.player-profile-page {
+  background:
+    radial-gradient(ellipse at 80% 6%, rgba(81, 207, 197, .13), transparent 32rem),
+    radial-gradient(ellipse at 10% 25%, rgba(238, 168, 197, .14), transparent 30rem),
+    linear-gradient(145deg, rgba(255, 255, 255, .28), rgba(234, 239, 243, .16));
+}
+
+.players-page .players-heading {
+  border-bottom-color: rgba(91, 94, 110, .2);
+}
+
+.players-page .players-heading p,
+.matches-heading p,
+.rankings-heading p {
+  color: var(--muted);
+}
+
+.football-pitch-container {
+  border-radius: var(--radius-lg);
+  background: linear-gradient(135deg, rgba(255, 255, 255, .52), rgba(202, 220, 221, .45));
+}
+
+.players-page > button,
+.matches-actions button,
+.rankings-actions button,
+.player-profile-back {
+  border-color: rgba(255, 255, 255, .88);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .78), rgba(231, 236, 241, .56));
+  color: var(--ink);
+}
+
+.players-page > button {
+  border-color: rgba(255, 255, 255, .88) !important;
+  background: linear-gradient(145deg, rgba(255, 255, 255, .78), rgba(231, 236, 241, .56)) !important;
+  color: var(--ink) !important;
+}
+
+.matches-actions .matches-back,
+.rankings-actions .rankings-back {
+  border-color: rgba(255, 255, 255, .78);
+  background: linear-gradient(130deg, #b28df7, #8a5ee8 55%, #6e75e5);
+  color: #fff;
+}
+
+.match-summary > div,
+.rankings-summary > div,
+.profile-stat,
+.rankings-extra-panel,
+.rankings-player-card,
+.admin-stats > div,
+.admin-tab,
+.admin-player,
+.match-player-row,
+.rating-explainer,
+.automatic-rating,
+.profile-performance-list,
+.profile-performance {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .86), transparent 53%),
+    linear-gradient(145deg, rgba(255, 255, 255, .7), rgba(255, 255, 255, .42) 55%, rgba(191, 224, 231, .3));
+  color: var(--ink);
+}
+
+.match-summary span,
+.rankings-summary span,
+.profile-stat span,
+.profile-match-info span,
+.profile-match-stats,
+.rankings-footnote,
+.rankings-extra-empty,
+.match-performance-player span,
+.match-performance-stats,
+.matches-message,
+.rankings-message,
+.match-side span,
+.match-meta span,
+.match-no-performances {
+  color: var(--muted);
+}
+
+.match-summary strong,
+.rankings-summary strong,
+.profile-stat strong,
+.profile-match-info strong,
+.profile-match-score,
+.match-score strong,
+.match-date,
+.match-side strong,
+.match-performance-player strong,
+.match-performance-rating,
+.rankings-extra-panel h2,
+.rankings-table td,
+.rankings-table td strong,
+.rankings-card-player strong,
+.rankings-card-stats strong {
+  color: var(--ink);
+}
+
+.match-summary > div:nth-child(n) strong,
+.rankings-summary > div:nth-child(n) strong {
+  color: var(--violet-deep);
+}
+
+.matches-empty h2,
+.rankings-empty h2,
+.matches-empty-index,
+.rankings-empty-index {
+  color: var(--ink);
+}
+
+.matches-empty p,
+.rankings-empty p {
+  color: var(--muted);
+}
+
+.match-card-win {
+  border-left-color: var(--aqua);
+}
+
+.match-card-draw {
+  border-left-color: #9e8cc8;
+}
+
+.match-card-loss {
+  border-left-color: #ce789d;
+}
+
+.match-result,
+.match-type,
+.match-meta span {
+  border-radius: var(--radius-sm);
+  background: rgba(119, 102, 158, .1);
+  color: #5d5670;
+}
+
+.match-result-win {
+  background: rgba(66, 170, 164, .16);
+  color: #287c77;
+}
+
+.match-result-loss {
+  background: rgba(206, 120, 157, .14);
+  color: #9b4e70;
+}
+
+.match-performances,
+.match-performance-row,
+.rankings-heading,
+.player-profile-heading,
+.profile-performance {
+  border-color: rgba(91, 94, 110, .18);
+}
+
+.rankings-table-wrap {
+  border-color: rgba(255, 255, 255, .82);
+  background: rgba(255, 255, 255, .32);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .72);
+}
+
+.rankings-table th,
+.rankings-table td {
+  border-bottom-color: rgba(91, 94, 110, .14);
+}
+
+.rankings-table th,
+.ranking-player span,
+.rankings-extra-panel h2 span,
+.rankings-card-player span,
+.rankings-card-stats small {
+  color: var(--muted);
+}
+
+.rankings-table tbody tr:hover {
+  background: rgba(128, 88, 216, .07);
+}
+
+.rankings-card-rating {
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(178, 141, 247, .9), rgba(81, 207, 197, .72));
+  color: var(--ink);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .8);
+}
+
+.rankings-card-number {
+  border-color: rgba(128, 88, 216, .35);
+  color: var(--violet-deep);
+}
+
+.leaderboard {
+  border: 1px solid rgba(255, 255, 255, .88);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .94), transparent 53%),
+    linear-gradient(145deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .55) 54%, rgba(191, 224, 231, .48));
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+  -webkit-backdrop-filter: blur(8px) saturate(150%);
+  backdrop-filter: blur(8px) saturate(150%);
+}
+
+.leaderboard-period-tabs button,
+.leaderboard-tabs button {
+  border-color: rgba(128, 88, 216, .22);
+  background: rgba(255, 255, 255, .5);
+  color: var(--ink);
+}
+
+.leaderboard-period-tabs button small,
+.leaderboard-player-score,
+.leaderboard-row-player small {
+  color: var(--muted);
+}
+
+.leaderboard-period-tabs button.active,
+.leaderboard-period-tabs button:hover,
+.leaderboard-tabs button.active,
+.leaderboard-tabs button:hover {
+  border-color: rgba(255, 255, 255, .86);
+  background: linear-gradient(130deg, #a982ef, #8058d8 58%, #6e75e5);
+  color: white;
+}
+
+.leaderboard-period-tabs button.active small,
+.leaderboard-period-tabs button:hover small {
+  color: rgba(255, 255, 255, .84);
+}
+
+.leaderboard-tabs {
+  border-bottom-color: rgba(91, 94, 110, .16);
+}
+
+.leaderboard-row {
+  border-top-color: rgba(91, 94, 110, .14);
+  color: var(--ink);
+}
+
+.leaderboard-row:hover {
+  background: rgba(128, 88, 216, .08);
+}
+
+.leaderboard-podium-bar {
+  border: 1px solid rgba(255, 255, 255, .9);
+  background: linear-gradient(145deg, rgba(178, 141, 247, .72), rgba(81, 207, 197, .55));
+  box-shadow: inset 0 1px rgba(255, 255, 255, .78), 0 7px 14px rgba(48, 52, 68, .1);
+}
+
+.leaderboard-podium-bar b,
+.leaderboard-no-data {
+  color: var(--ink);
+}
+
+.leaderboard-avatar {
+  border-color: rgba(255, 255, 255, .94);
+  background: linear-gradient(135deg, #b28df7, #51cfc5);
+  color: var(--ink);
+}
+
+.leaderboard-place-2 .leaderboard-avatar {
+  background: linear-gradient(135deg, #eea8c5, #b28df7);
+}
+
+.leaderboard-place-3 .leaderboard-avatar {
+  background: linear-gradient(135deg, #9fb6bf, #d6e5e3);
+  color: var(--ink);
+}
+
+.leaderboard-row-crown {
+  color: var(--violet);
+}
+
+.player-profile-back:hover {
+  border-color: var(--violet);
+  background: var(--violet);
+  color: #fff;
+}
+
+.player-profile-hero {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.player-profile-avatar {
+  border-color: rgba(128, 88, 216, .66);
+  background: linear-gradient(135deg, rgba(178, 141, 247, .7), rgba(81, 207, 197, .55));
+  color: var(--ink);
+}
+
+.player-profile-kicker,
+.profile-match-rating {
+  color: var(--violet-deep);
+}
+
+.player-profile-identity h1 {
+  color: var(--ink);
+}
+
+.player-profile-rating {
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(178, 141, 247, .8), rgba(81, 207, 197, .55));
+  color: var(--ink);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .88);
+}
+
+.player-profile-status {
+  border-color: rgba(66, 170, 164, .45);
+  color: #287c77;
+}
+
+.player-profile-status.archived {
+  border-color: rgba(105, 105, 118, .28);
+  color: var(--muted);
+}
+
+.profile-clean-sheet {
+  color: #287c77;
+}
+
+.profile-message,
+.profile-empty {
+  color: var(--muted);
+}
+
+.profile-error,
+.matches-error,
+.rankings-error {
+  border-color: rgba(206, 120, 157, .4);
+  background: rgba(206, 120, 157, .12);
+  color: #873e5c;
+}
+
+.admin-page {
+  color: var(--ink);
+}
+
+.admin-page h1,
+.admin-page h2,
+.admin-page h3,
+.admin-page p,
+.admin-page strong,
+.admin-page span,
+.admin-page label,
+.admin-page small {
+  color: inherit;
+}
+
+.admin-page h1,
+.admin-page h2,
+.admin-page h3,
+.admin-player-info strong,
+.admin-player-name strong {
+  color: var(--ink);
+}
+
+.admin-page p,
+.admin-help,
+.admin-player-info span,
+.admin-list-heading > span {
+  color: var(--muted);
+}
+
+.admin-page label {
+  color: #595968 !important;
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  margin: 22px 0 18px;
+}
+
+.admin-stats > div {
+  display: flex;
+  min-width: 0;
+  min-height: 58px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 8px 18px;
+  border: 0;
+  border-right: 1px solid rgba(91, 94, 110, .2);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.admin-stats > div:first-child {
+  padding-left: 0;
+}
+
+.admin-stats > div:last-child {
+  border-right: 0;
+}
+
+.admin-stats > div span {
+  color: var(--muted);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.admin-stats > div strong {
+  color: var(--violet-deep);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 30px;
+  line-height: 1;
+}
+
+.admin-login,
+.admin-section {
+  padding: clamp(18px, 3vw, 30px);
+}
+
+.admin-page input,
+.admin-page select,
+.admin-page textarea,
+.player-form input,
+.player-form select,
+.match-toolbar select,
+.match-form-grid input,
+.match-form-grid select,
+.match-player-row input:not([type="checkbox"]),
+.match-player-row select,
+.admin-player-position-form select,
+.fifa-form-grid input,
+.fifa-form-grid select {
+  border: 1px solid rgba(110, 101, 134, .22) !important;
+  border-radius: var(--radius-md) !important;
+  background: rgba(255, 255, 255, .66) !important;
+  box-shadow: inset 0 1px 3px rgba(48, 52, 68, .05);
+  color: var(--ink) !important;
+  color-scheme: light;
+}
+
+.admin-page input::placeholder,
+.player-form input::placeholder,
+.fifa-form-grid input::placeholder {
+  color: #85838e !important;
+}
+
+.admin-page select option,
+.player-form select option,
+.match-toolbar select option,
+.match-form-grid select option,
+.match-player-row select option,
+.fifa-form-grid select option {
+  background: #f7f5f8;
+  color: var(--ink);
+}
+
+.admin-page input:focus,
+.admin-page select:focus,
+.admin-page textarea:focus,
+.player-form input:focus,
+.player-form select:focus,
+.match-form-grid input:focus,
+.match-form-grid select:focus,
+.match-player-row input:focus,
+.match-player-row select:focus,
+.fifa-form-grid input:focus,
+.fifa-form-grid select:focus {
+  border-color: rgba(128, 88, 216, .66) !important;
+  background: rgba(255, 255, 255, .9) !important;
+}
+
+.admin-tab:hover,
+.admin-tab.active {
+  border-color: rgba(128, 88, 216, .38);
+  background: linear-gradient(135deg, rgba(178, 141, 247, .32), rgba(81, 207, 197, .19));
+}
+
+.admin-tab.active > svg,
+.admin-tab > svg {
+  color: var(--violet-deep);
+}
+
+.admin-tab strong,
+.admin-tab.active strong,
+.admin-tab small,
+.admin-tab.active small {
+  color: var(--ink) !important;
+}
+
+.admin-player-number {
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, rgba(178, 141, 247, .8), rgba(81, 207, 197, .6));
+  color: var(--ink);
+}
+
+.player-status.active {
+  background: rgba(66, 170, 164, .13);
+  color: #287c77 !important;
+}
+
+.player-status.archived {
+  background: rgba(206, 120, 157, .13);
+  color: #9b4e70 !important;
+}
+
+.archive-button,
+.archive-button:hover {
+  border-color: rgba(206, 120, 157, .34) !important;
+  background: rgba(206, 120, 157, .16) !important;
+  color: #873e5c !important;
+}
+
+.restore-button,
+.restore-button:hover {
+  border-color: rgba(66, 170, 164, .34) !important;
+  background: rgba(66, 170, 164, .16) !important;
+  color: #287c77 !important;
+}
+
+.archive-button svg,
+.restore-button svg {
+  color: currentColor;
+}
+
+.admin-section-label,
+.rating-explainer strong {
+  color: var(--violet-deep) !important;
+}
+
+.rating-explainer span,
+.automatic-rating span,
+.automatic-rating small {
+  color: var(--muted) !important;
+}
+
+.automatic-rating {
+  border-color: rgba(66, 170, 164, .34);
+}
+
+.automatic-rating strong {
+  color: #287c77 !important;
+}
+
+.admin-empty {
+  border-color: rgba(105, 105, 118, .3);
+  color: var(--muted);
+}
+
+.admin-success,
+.fifa-success {
+  color: #287c77 !important;
+}
+
+.admin-error,
+.fifa-error {
+  color: #873e5c !important;
+}
+
+.admin-note {
+  color: var(--muted) !important;
+}
+
+.admin-player-position-form button,
+.edit-position-button {
+  color: var(--ink) !important;
+}
+
+.identity-overlay {
+  background: rgba(49, 42, 62, .28);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.identity-dialog {
+  max-height: min(720px, 85%);
+  border-radius: var(--radius-xl);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .96), transparent 53%),
+    linear-gradient(145deg, rgba(255, 255, 255, .91), rgba(246, 243, 250, .86) 55%, rgba(224, 244, 241, .84));
+  color: var(--ink);
+  box-shadow: 0 26px 62px rgba(48, 42, 62, .23), inset 0 2px rgba(255, 255, 255, .98);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(22px) saturate(175%);
+}
+
+.identity-eyebrow,
+.identity-shirt-number,
+.identity-select-mark {
+  color: var(--violet-deep);
+}
+
+.identity-dialog h1,
+.identity-player strong {
+  color: var(--ink);
+}
+
+.identity-dialog > p,
+.identity-player small,
+.identity-cancel {
+  color: var(--muted);
+}
+
+.identity-dialog .identity-status,
+.identity-player {
+  border-color: rgba(255, 255, 255, .86);
+  background: rgba(255, 255, 255, .54);
+  color: var(--ink);
+}
+
+.identity-dialog .identity-error {
+  color: #873e5c;
+}
+
+.identity-player:hover {
+  border-color: rgba(128, 88, 216, .42);
+  background: rgba(128, 88, 216, .1);
+}
+
+.identity-shirt-number {
+  border-color: rgba(128, 88, 216, .3);
+}
+
+.identity-cancel:hover {
+  color: var(--violet-deep);
+}
+
+.pitch-player-card {
+  width: 132px;
+  padding: 8px 7px;
+  border: 1px solid rgba(255, 255, 255, .88);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .9), transparent 53%),
+    linear-gradient(145deg, rgba(255, 255, 255, .78), rgba(234, 238, 245, .72) 55%, rgba(205, 239, 234, .62));
+  box-shadow: 0 10px 24px rgba(24, 30, 43, .2), inset 0 1px rgba(255, 255, 255, .96);
+  color: var(--ink);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+
+.pitch-player-card:hover,
+.pitch-player-card:focus-visible,
+.pitch-player-card-selected {
+  border-color: rgba(128, 88, 216, .72);
+}
+
+.pitch-player-card-name strong,
+.pitch-player-card-stats strong {
+  color: var(--ink);
+}
+
+.pitch-player-card-name span,
+.pitch-player-card-stats small,
+.pitch-player-card-unavailable {
+  color: var(--muted);
+}
+
+.pitch-player-overall {
+  border-radius: var(--radius-sm);
+  background: linear-gradient(135deg, rgba(178, 141, 247, .76), rgba(81, 207, 197, .62));
+  color: var(--ink);
+}
+
+.pitch-player-card-stats {
+  gap: 3px;
+  border-top-color: rgba(91, 94, 110, .2);
+}
+
+.pitch-player-card-stats span {
+  min-width: 0;
+}
+
+.pitch-player-card-stats strong,
+.pitch-player-card-stats small {
+  white-space: nowrap;
+}
+
+.pitch-player-move-button {
+  border: 1px solid rgba(255, 255, 255, .84);
+  background: linear-gradient(130deg, #b28df7, #8a5ee8 55%, #6e75e5);
+  box-shadow: 0 4px 12px rgba(48, 52, 68, .18), inset 0 1px rgba(255, 255, 255, .78);
+  color: white;
+}
+
+.pitch-player-move-button:hover,
+.pitch-player-move-button:focus-visible {
+  border-color: rgba(255, 255, 255, .94);
+  background: linear-gradient(130deg, #a982ef, #8058d8 55%, #6e75e5);
+  outline-color: var(--violet);
+}
+
+.pitch-move-prompt,
+.pitch-permission-error {
+  border-color: rgba(255, 255, 255, .86);
+  background: rgba(255, 252, 253, .91);
+  box-shadow: var(--glass-shadow);
+  color: var(--ink);
+}
+
+.pitch-move-prompt button {
+  background: linear-gradient(130deg, #b28df7, #8a5ee8 55%, #6e75e5);
+  color: white;
+}
+
+.pitch-permission-error,
+.pitch-stats-error {
+  color: #873e5c;
+}
+
+.fifa-heading p,
+.fifa-edit-instruction {
+  color: var(--muted);
+}
+
+.fifa-admin-badge {
+  border-color: rgba(66, 170, 164, .36);
+  background: rgba(255, 255, 255, .48);
+  color: #287c77;
+}
+
+.fifa-card {
+  filter: drop-shadow(0 12px 12px rgba(48, 52, 68, .18));
+}
+
+.fifa-card.editable:hover,
+.fifa-card.selected {
+  filter: drop-shadow(0 14px 16px rgba(48, 52, 68, .2)) drop-shadow(0 0 4px rgba(128, 88, 216, .28));
+}
+
+.fifa-card:focus-visible {
+  outline-color: var(--violet);
+}
+
+.fifa-card-caption,
+.fifa-card-edit-hint {
+  color: #524d60;
+}
+
+.fifa-editor h2 {
+  color: var(--ink);
+}
+
+.fifa-form-grid label {
+  color: #595968;
+}
+
+.fifa-form-grid input:focus,
+.fifa-form-grid select:focus {
+  outline-color: var(--violet);
+}
+
+.outside-footer {
+  color: #4f515c;
+}
+
+@keyframes soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 720px) {
+  .header {
+    position: sticky;
+    top: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: auto auto auto;
+    height: auto;
+    min-height: 64px;
+    padding: 8px 12px;
+    gap: 7px 10px;
+    border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  }
+
+  .menu-icon {
+    display: none;
+  }
+
+  .logo {
+    position: static;
+    grid-column: 1;
+    grid-row: 1;
+    align-self: center;
+    font-size: 21px;
+  }
+
+  .settings-container {
+    grid-column: 2;
+    grid-row: 1;
+  }
+
+  .settings-trigger {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header nav {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    display: flex;
+    justify-content: flex-start;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .header nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .header nav button {
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 10px;
+  }
+
+  .identity-trigger {
+    position: static;
+    grid-column: 1 / -1;
+    grid-row: 3;
+    justify-self: start;
+    max-width: min(100%, 240px);
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 9px;
+  }
+
+  .season-label {
+    display: none;
+  }
+
+  .hero {
+    min-height: min(760px, calc(100svh - 122px));
+  }
+
+  .pitch-player-tag-wrap {
+    display: flex;
+    transform:
+      translateX(clamp(
+        -24px,
+        calc(var(--pitch-player-card-offset-mobile, 0px) + var(--pitch-player-card-offset-mobile-adjust, 0px)),
+        24px
+      ))
+      translateY(var(--pitch-player-card-offset-y-mobile, 0px));
+  }
+
+  .pitch-player-card {
+    width: clamp(64px, 18vw, 82px);
+    padding: 5px 4px;
+  }
+
+  .pitch-player-card-heading {
+    grid-template-columns: 23px minmax(0, 1fr);
+    gap: 3px;
+  }
+
+  .pitch-player-overall {
+    min-height: 24px;
+  }
+
+  .pitch-player-overall strong {
+    font-size: 13px;
+  }
+
+  .pitch-player-card-name strong {
+    font-size: 7px;
+    line-height: 1;
+  }
+
+  .pitch-player-card-name span {
+    font-size: 4px;
+  }
+
+  .pitch-player-card-stats {
+    gap: 1px;
+    margin-top: 4px;
+    padding-top: 3px;
+  }
+
+  .pitch-player-card-stats strong {
+    font-size: 6px;
+  }
+
+  .pitch-player-card-stats small {
+    font-size: 4px;
+    letter-spacing: 0;
+  }
+
+  .pitch-player-move-button {
+    min-height: 21px;
+    padding: 3px 5px;
+    font-size: 5px;
+  }
+
+  .players-page,
+  .inner-page.matches-page,
+  .inner-page.rankings-page,
+  .inner-page.player-profile-page,
+  .fifa-page {
+    min-height: calc(100svh - 130px);
+    padding-top: 24px;
+  }
+}
+
+@media (max-width: 360px) {
+  .pitch-player-tag-wrap {
+    transform:
+      translateX(clamp(
+        -24px,
+        calc(var(--pitch-player-card-offset-mobile, 0px) + var(--pitch-player-card-offset-mobile-adjust, 0px)),
+        24px
+      ))
+      translateX(var(--pitch-player-card-offset-narrow, 0px))
+      translateY(var(--pitch-player-card-offset-y-mobile, 0px));
+  }
+}
+
+@media (max-width: 600px) {
+  .site {
+    padding: 6px;
+  }
+
+  .frame {
+    border-radius: var(--radius-lg);
+  }
+
+  .header {
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .hero {
+    min-height: min(700px, calc(100svh - 124px));
+  }
+
+  .side-card {
+    border-radius: var(--radius-lg);
+  }
+
+  .players-page,
+  .inner-page.matches-page,
+  .inner-page.rankings-page,
+  .inner-page.player-profile-page,
+  .fifa-page {
+    min-height: calc(100svh - 126px);
+  }
+
+  .admin-section {
+    padding: 18px 14px;
+  }
+
+  .admin-login {
+    padding: 22px 17px;
+  }
+
+  .admin-stats {
+    margin: 18px 0 14px;
+  }
+
+  .admin-stats > div {
+    min-height: 64px;
+    gap: 6px;
+    padding: 8px 9px;
+  }
+
+  .admin-stats > div span {
+    font-size: 7px;
+    letter-spacing: .5px;
+  }
+
+  .admin-stats > div strong {
+    font-size: 25px;
+  }
+
+  .theme-setting {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px 0;
+  }
+
+  .frame .theme-toggle {
+    padding: 7px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 180px;
+  margin-top: 0;
+  padding: 10px 15px 10px 10px;
+  font-weight: 700;
+}
+
+.theme-toggle-indicator {
+  position: relative;
+  width: 40px;
+  height: 24px;
+  flex: 0 0 40px;
+  border: 1px solid rgba(105, 105, 118, .3);
+  border-radius: var(--radius-pill);
+  background: rgba(105, 105, 118, .16);
+  transition: background .18s ease, border-color .18s ease;
+}
+
+.theme-toggle-indicator::after {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border: 1px solid rgba(255, 255, 255, .9);
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 2px 5px rgba(48, 52, 68, .18);
+  content: '';
+  transition: transform .18s ease;
+}
+
+.theme-toggle.is-dark .theme-toggle-indicator {
+  border-color: rgba(128, 88, 216, .5);
+  background: linear-gradient(120deg, #9b75e8, #51aaa5);
+}
+
+.theme-toggle.is-dark .theme-toggle-indicator::after {
+  transform: translateX(16px);
+}
+
+.theme-toggle-state {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.theme-setting {
+  display: flex;
+  width: min(100%, 760px);
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 26px 0 0;
+  padding: 17px 0;
+  border-top: 1px solid rgba(91, 94, 110, .2);
+  border-bottom: 1px solid rgba(91, 94, 110, .2);
+}
+
+.theme-setting h2 {
+  margin: 6px 0;
+  color: var(--ink);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 26px;
+}
+
+.theme-setting p {
+  max-width: 430px;
+  line-height: 1.65;
+}
+
+.frame .theme-toggle {
+  flex: 0 0 auto;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.site[data-theme='dark'] {
+  --ink: #f2eff8;
+  --muted: #b4b0c1;
+  --glass-edge: rgba(255, 255, 255, .24);
+  --glass-fill: rgba(27, 24, 37, .76);
+  --glass-shadow: 0 16px 34px rgba(7, 7, 13, .32),
+    0 5px 12px rgba(7, 7, 13, .2),
+    inset 0 1px 0 rgba(255, 255, 255, .17);
+}
+
+:root[data-theme='dark'] body {
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(74, 88, 119, .34), transparent 32rem),
+    radial-gradient(ellipse at 22% 5%, rgba(121, 82, 116, .2), transparent 30rem),
+    radial-gradient(ellipse at 55% 100%, rgba(43, 107, 111, .2), transparent 36rem),
+    linear-gradient(120deg, #17151e 0%, #171a22 48%, #10171b 100%);
+}
+
+.site[data-theme='dark'] .frame {
+  border-color: rgba(255, 255, 255, .24);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(255, 255, 255, .08), transparent 42%),
+    linear-gradient(145deg, rgba(255, 255, 255, .05), rgba(19, 28, 37, .2));
+  box-shadow: 0 28px 72px rgba(0, 0, 0, .34), inset 0 1px rgba(255, 255, 255, .14);
+}
+
+.site[data-theme='dark'] .header {
+  border-bottom-color: rgba(255, 255, 255, .18);
+  background: linear-gradient(120deg, rgba(27, 25, 36, .92), rgba(31, 32, 45, .87) 58%, rgba(22, 42, 44, .87));
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .12);
+}
+
+.site[data-theme='dark'] .logo,
+.site[data-theme='dark'] .header nav button,
+.site[data-theme='dark'] .season-label,
+.site[data-theme='dark'] .menu-icon span {
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .menu-icon span {
+  background: var(--ink);
+}
+
+.site[data-theme='dark'] .header nav button:hover,
+.site[data-theme='dark'] .header nav button.active {
+  color: white;
+}
+
+.site[data-theme='dark'] .identity-trigger,
+.site[data-theme='dark'] .settings-trigger {
+  border-color: var(--glass-edge);
+  background: rgba(255, 255, 255, .08);
+  color: var(--ink);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .12);
+}
+
+.site[data-theme='dark'] .settings-dropdown,
+.site[data-theme='dark'] .side-card,
+.site[data-theme='dark'] .identity-dialog {
+  border-color: var(--glass-edge);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .17), transparent 53%),
+    linear-gradient(145deg, rgba(37, 33, 49, .94), rgba(29, 34, 46, .92) 58%, rgba(23, 48, 49, .9));
+  box-shadow: var(--glass-shadow);
+}
+
+.site[data-theme='dark'] .settings-menu-label,
+.site[data-theme='dark'] .settings-dropdown button span,
+.site[data-theme='dark'] .side-card p,
+.site[data-theme='dark'] .identity-dialog > p,
+.site[data-theme='dark'] .identity-player small,
+.site[data-theme='dark'] .identity-cancel {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .settings-dropdown button,
+.site[data-theme='dark'] .side-label,
+.site[data-theme='dark'] .side-card h2,
+.site[data-theme='dark'] .identity-dialog h1,
+.site[data-theme='dark'] .identity-player strong {
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .settings-dropdown button:hover,
+.site[data-theme='dark'] .identity-player:hover {
+  background: rgba(178, 141, 247, .14);
+}
+
+.site[data-theme='dark'] .inner-page {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 80% 6%, rgba(81, 207, 197, .08), transparent 32rem),
+    radial-gradient(ellipse at 10% 25%, rgba(238, 168, 197, .07), transparent 30rem),
+    linear-gradient(145deg, rgba(21, 21, 29, .45), rgba(22, 30, 37, .35));
+}
+
+.site[data-theme='dark'] .inner-page :is(h1, h2, h3, strong, .inner-label),
+.site[data-theme='dark'] .admin-page :is(h1, h2, h3, p, strong, span, label, small) {
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .inner-page p,
+.site[data-theme='dark'] .admin-page p,
+.site[data-theme='dark'] .admin-page label,
+.site[data-theme='dark'] .matches-heading p,
+.site[data-theme='dark'] .rankings-heading p {
+  color: var(--muted) !important;
+}
+
+.site[data-theme='dark'] .side-card button,
+.site[data-theme='dark'] .matches-empty button,
+.site[data-theme='dark'] .rankings-empty button,
+.site[data-theme='dark'] .identity-admin-link,
+.site[data-theme='dark'] .player-form button,
+.site[data-theme='dark'] .match-toolbar button,
+.site[data-theme='dark'] .save-match-button,
+.site[data-theme='dark'] .admin-login-form button,
+.site[data-theme='dark'] .fifa-save-button,
+.site[data-theme='dark'] .fifa-readonly-note button,
+.site[data-theme='dark'] .matches-actions .matches-back,
+.site[data-theme='dark'] .rankings-actions .rankings-back {
+  border-color: rgba(255, 255, 255, .54);
+  background: linear-gradient(130deg, #9b75e8, #7651cd 55%, #626bcf);
+  color: white !important;
+}
+
+.site[data-theme='dark'] .frame button:not(.leaderboard-podium-slot):not(.leaderboard-row):not(.fifa-card):not(.side-card button):not(.matches-empty button):not(.rankings-empty button):not(.identity-admin-link):not(.player-form button):not(.match-toolbar button):not(.save-match-button):not(.admin-login-form button):not(.fifa-save-button):not(.fifa-readonly-note button):not(.matches-actions .matches-back):not(.rankings-actions .rankings-back) {
+  border-color: rgba(255, 255, 255, .24);
+  background: linear-gradient(145deg, rgba(255, 255, 255, .12), rgba(255, 255, 255, .06));
+  color: var(--ink);
+  box-shadow: inset 0 1px rgba(255, 255, 255, .14);
+}
+
+.site[data-theme='dark'] .settings-dropdown button {
+  background: transparent;
+}
+
+.site[data-theme='dark'] .players-page .players-heading {
+  border-bottom-color: rgba(255, 255, 255, .18);
+}
+
+.site[data-theme='dark'] .players-page .players-heading p,
+.site[data-theme='dark'] .matches-message,
+.site[data-theme='dark'] .rankings-message,
+.site[data-theme='dark'] .matches-empty p,
+.site[data-theme='dark'] .rankings-empty p,
+.site[data-theme='dark'] .rankings-footnote,
+.site[data-theme='dark'] .rankings-extra-empty,
+.site[data-theme='dark'] .match-side span,
+.site[data-theme='dark'] .match-meta span,
+.site[data-theme='dark'] .match-performance-player span,
+.site[data-theme='dark'] .match-performance-stats,
+.site[data-theme='dark'] .match-no-performances,
+.site[data-theme='dark'] .match-summary span,
+.site[data-theme='dark'] .rankings-summary span,
+.site[data-theme='dark'] .profile-stat span,
+.site[data-theme='dark'] .profile-match-info span,
+.site[data-theme='dark'] .profile-match-stats {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .side-card,
+.site[data-theme='dark'] .settings-dropdown,
+.site[data-theme='dark'] .admin-login,
+.site[data-theme='dark'] .admin-section,
+.site[data-theme='dark'] .admin-tab,
+.site[data-theme='dark'] .admin-player,
+.site[data-theme='dark'] .match-player-row,
+.site[data-theme='dark'] .rating-explainer,
+.site[data-theme='dark'] .automatic-rating,
+.site[data-theme='dark'] .matches-empty,
+.site[data-theme='dark'] .rankings-empty,
+.site[data-theme='dark'] .match-card,
+.site[data-theme='dark'] .match-summary > div,
+.site[data-theme='dark'] .rankings-summary > div,
+.site[data-theme='dark'] .rankings-extra-panel,
+.site[data-theme='dark'] .rankings-player-card,
+.site[data-theme='dark'] .player-profile-hero,
+.site[data-theme='dark'] .profile-stat,
+.site[data-theme='dark'] .profile-performance-list,
+.site[data-theme='dark'] .profile-performance,
+.site[data-theme='dark'] .fifa-editor,
+.site[data-theme='dark'] .fifa-message,
+.site[data-theme='dark'] .fifa-empty,
+.site[data-theme='dark'] .fifa-readonly-note,
+.site[data-theme='dark'] .identity-dialog {
+  border-color: var(--glass-edge);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .14), transparent 53%),
+    linear-gradient(145deg, rgba(38, 34, 50, .78), rgba(29, 34, 46, .72) 55%, rgba(23, 48, 49, .66));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16);
+}
+
+.site[data-theme='dark'] .admin-page input,
+.site[data-theme='dark'] .admin-page select,
+.site[data-theme='dark'] .admin-page textarea,
+.site[data-theme='dark'] .player-form input,
+.site[data-theme='dark'] .player-form select,
+.site[data-theme='dark'] .match-toolbar select,
+.site[data-theme='dark'] .match-form-grid input,
+.site[data-theme='dark'] .match-form-grid select,
+.site[data-theme='dark'] .match-player-row input:not([type='checkbox']),
+.site[data-theme='dark'] .match-player-row select,
+.site[data-theme='dark'] .admin-player-position-form select,
+.site[data-theme='dark'] .fifa-form-grid input,
+.site[data-theme='dark'] .fifa-form-grid select {
+  border-color: rgba(255, 255, 255, .24) !important;
+  background: rgba(16, 15, 23, .62) !important;
+  color: var(--ink) !important;
+  color-scheme: dark;
+}
+
+.site[data-theme='dark'] .admin-page input::placeholder,
+.site[data-theme='dark'] .player-form input::placeholder,
+.site[data-theme='dark'] .fifa-form-grid input::placeholder {
+  color: #aaa5b7 !important;
+}
+
+.site[data-theme='dark'] .admin-page select option,
+.site[data-theme='dark'] .player-form select option,
+.site[data-theme='dark'] .match-toolbar select option,
+.site[data-theme='dark'] .match-form-grid select option,
+.site[data-theme='dark'] .match-player-row select option,
+.site[data-theme='dark'] .fifa-form-grid select option {
+  background: #211f2a;
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .admin-tab:hover,
+.site[data-theme='dark'] .admin-tab.active {
+  border-color: rgba(178, 141, 247, .46);
+  background: linear-gradient(135deg, rgba(128, 88, 216, .32), rgba(66, 170, 164, .15));
+}
+
+.site[data-theme='dark'] .admin-tab strong,
+.site[data-theme='dark'] .admin-tab.active strong,
+.site[data-theme='dark'] .admin-tab small,
+.site[data-theme='dark'] .admin-tab.active small,
+.site[data-theme='dark'] .admin-player-info strong,
+.site[data-theme='dark'] .admin-player-info span,
+.site[data-theme='dark'] .admin-list-heading > span,
+.site[data-theme='dark'] .admin-page label {
+  color: var(--ink) !important;
+}
+
+.site[data-theme='dark'] .admin-tab > svg,
+.site[data-theme='dark'] .admin-tab.active > svg,
+.site[data-theme='dark'] .admin-section-label,
+.site[data-theme='dark'] .rating-explainer strong {
+  color: #c4a9ff !important;
+}
+
+.site[data-theme='dark'] .admin-player-number,
+.site[data-theme='dark'] .player-profile-rating,
+.site[data-theme='dark'] .rankings-card-rating {
+  border-color: rgba(255, 255, 255, .36);
+  background: linear-gradient(135deg, rgba(128, 88, 216, .58), rgba(66, 170, 164, .4));
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .rankings-table-wrap {
+  border-color: var(--glass-edge);
+  background: rgba(12, 12, 18, .24);
+}
+
+.site[data-theme='dark'] .rankings-table th,
+.site[data-theme='dark'] .rankings-table td,
+.site[data-theme='dark'] .rankings-table td strong,
+.site[data-theme='dark'] .rankings-player strong,
+.site[data-theme='dark'] .rankings-card-player strong,
+.site[data-theme='dark'] .rankings-card-stats strong {
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .rankings-table th,
+.site[data-theme='dark'] .ranking-player span,
+.site[data-theme='dark'] .rankings-extra-panel h2 span,
+.site[data-theme='dark'] .rankings-card-player span,
+.site[data-theme='dark'] .rankings-card-stats small {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .rankings-table tbody tr:hover,
+.site[data-theme='dark'] .leaderboard-row:hover {
+  background: rgba(178, 141, 247, .1);
+}
+
+.site[data-theme='dark'] .leaderboard {
+  border-color: var(--glass-edge);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .14), transparent 53%),
+    linear-gradient(145deg, rgba(38, 34, 50, .9), rgba(29, 34, 46, .87) 55%, rgba(23, 48, 49, .84));
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .leaderboard-period-tabs button,
+.site[data-theme='dark'] .leaderboard-tabs button {
+  border-color: rgba(255, 255, 255, .22);
+  background: rgba(255, 255, 255, .06);
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .leaderboard-period-tabs button.active,
+.site[data-theme='dark'] .leaderboard-period-tabs button:hover,
+.site[data-theme='dark'] .leaderboard-tabs button.active,
+.site[data-theme='dark'] .leaderboard-tabs button:hover {
+  border-color: rgba(255, 255, 255, .38);
+  background: linear-gradient(130deg, #9b75e8, #7651cd 55%, #626bcf);
+  color: white;
+}
+
+.site[data-theme='dark'] .leaderboard-period-tabs button small,
+.site[data-theme='dark'] .leaderboard-player-score,
+.site[data-theme='dark'] .leaderboard-row-player small {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .leaderboard-period-tabs button.active small,
+.site[data-theme='dark'] .leaderboard-period-tabs button:hover small {
+  color: rgba(255, 255, 255, .84);
+}
+
+.site[data-theme='dark'] .leaderboard-tabs,
+.site[data-theme='dark'] .leaderboard-row {
+  border-color: rgba(255, 255, 255, .16);
+}
+
+.site[data-theme='dark'] .leaderboard-row,
+.site[data-theme='dark'] .leaderboard-player-name,
+.site[data-theme='dark'] .leaderboard-no-data {
+  color: var(--ink) !important;
+}
+
+.site[data-theme='dark'] .leaderboard-podium-bar {
+  border-color: rgba(255, 255, 255, .28);
+  background: linear-gradient(145deg, rgba(128, 88, 216, .48), rgba(66, 170, 164, .32));
+}
+
+.site[data-theme='dark'] .leaderboard-podium-bar b {
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .leaderboard-avatar {
+  border-color: rgba(255, 255, 255, .54);
+  color: #211d2b;
+}
+
+.site[data-theme='dark'] .match-date,
+.site[data-theme='dark'] .match-score strong,
+.site[data-theme='dark'] .match-side strong,
+.site[data-theme='dark'] .match-performance-player strong,
+.site[data-theme='dark'] .match-performance-rating,
+.site[data-theme='dark'] .matches-empty h2,
+.site[data-theme='dark'] .rankings-empty h2,
+.site[data-theme='dark'] .matches-empty-index,
+.site[data-theme='dark'] .rankings-empty-index,
+.site[data-theme='dark'] .match-summary strong,
+.site[data-theme='dark'] .rankings-summary strong,
+.site[data-theme='dark'] .profile-stat strong,
+.site[data-theme='dark'] .profile-match-info strong,
+.site[data-theme='dark'] .player-profile-identity h1,
+.site[data-theme='dark'] .profile-section-heading h2 {
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .match-summary > div:nth-child(n) strong,
+.site[data-theme='dark'] .rankings-summary > div:nth-child(n) strong {
+  color: #c4a9ff;
+}
+
+.site[data-theme='dark'] .match-result,
+.site[data-theme='dark'] .match-type,
+.site[data-theme='dark'] .match-meta span {
+  background: rgba(255, 255, 255, .08);
+  color: #d3cedd;
+}
+
+.site[data-theme='dark'] .match-result-win {
+  background: rgba(66, 170, 164, .18);
+  color: #9ce0d9;
+}
+
+.site[data-theme='dark'] .match-result-loss {
+  background: rgba(206, 120, 157, .18);
+  color: #f0abc6;
+}
+
+.site[data-theme='dark'] .match-performances,
+.site[data-theme='dark'] .match-performance-row,
+.site[data-theme='dark'] .rankings-heading,
+.site[data-theme='dark'] .player-profile-heading,
+.site[data-theme='dark'] .profile-performance {
+  border-color: rgba(255, 255, 255, .16);
+}
+
+.site[data-theme='dark'] .player-profile-avatar,
+.site[data-theme='dark'] .pitch-player-overall {
+  border-color: rgba(255, 255, 255, .32);
+  background: linear-gradient(135deg, rgba(128, 88, 216, .58), rgba(66, 170, 164, .4));
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .player-profile-kicker,
+.site[data-theme='dark'] .profile-match-rating,
+.site[data-theme='dark'] .leaderboard-row-crown {
+  color: #c4a9ff;
+}
+
+.site[data-theme='dark'] .player-profile-status,
+.site[data-theme='dark'] .profile-clean-sheet {
+  color: #9ce0d9;
+}
+
+.site[data-theme='dark'] .player-profile-status.archived {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .profile-message,
+.site[data-theme='dark'] .profile-empty,
+.site[data-theme='dark'] .pitch-player-card-name span,
+.site[data-theme='dark'] .pitch-player-card-stats small,
+.site[data-theme='dark'] .pitch-player-card-unavailable {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .profile-error,
+.site[data-theme='dark'] .matches-error,
+.site[data-theme='dark'] .rankings-error {
+  border-color: rgba(206, 120, 157, .38);
+  background: rgba(94, 41, 65, .34);
+  color: #f0abc6;
+}
+
+.site[data-theme='dark'] .identity-overlay {
+  background: rgba(5, 5, 9, .54);
+}
+
+.site[data-theme='dark'] .identity-dialog .identity-status,
+.site[data-theme='dark'] .identity-player {
+  border-color: var(--glass-edge);
+  background: rgba(255, 255, 255, .06);
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .identity-eyebrow,
+.site[data-theme='dark'] .identity-shirt-number,
+.site[data-theme='dark'] .identity-select-mark {
+  color: #c4a9ff;
+}
+
+.site[data-theme='dark'] .identity-dialog .identity-error {
+  color: #f0abc6;
+}
+
+.site[data-theme='dark'] .pitch-player-card {
+  border-color: rgba(255, 255, 255, .3);
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(255, 255, 255, .18), transparent 53%),
+    linear-gradient(145deg, rgba(35, 31, 46, .94), rgba(28, 34, 46, .92) 55%, rgba(23, 48, 49, .9));
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .pitch-player-card-name strong,
+.site[data-theme='dark'] .pitch-player-card-stats strong {
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .pitch-player-card-stats {
+  border-top-color: rgba(255, 255, 255, .2);
+}
+
+.site[data-theme='dark'] .pitch-move-prompt,
+.site[data-theme='dark'] .pitch-permission-error {
+  border-color: var(--glass-edge);
+  background: rgba(28, 25, 37, .94);
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .pitch-permission-error,
+.site[data-theme='dark'] .pitch-stats-error {
+  color: #f0abc6;
+}
+
+.site[data-theme='dark'] .fifa-heading p,
+.site[data-theme='dark'] .fifa-edit-instruction,
+.site[data-theme='dark'] .fifa-readonly-note {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .fifa-card-caption,
+.site[data-theme='dark'] .fifa-card-edit-hint {
+  color: #e6deef;
+}
+
+.site[data-theme='dark'] .fifa-form-grid label,
+.site[data-theme='dark'] .fifa-editor h2,
+.site[data-theme='dark'] .theme-setting h2 {
+  color: var(--ink);
+}
+
+.site[data-theme='dark'] .theme-setting p,
+.site[data-theme='dark'] .theme-toggle-state {
+  color: var(--muted);
+}
+
+.site[data-theme='dark'] .theme-setting {
+  border-color: rgba(255, 255, 255, .18);
+}
+
+.site[data-theme='dark'] .frame .theme-toggle {
+  border: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.site[data-theme='dark'] .theme-toggle-indicator {
+  border-color: rgba(255, 255, 255, .3);
+  background: rgba(255, 255, 255, .13);
+}
+
+.site[data-theme='dark'] .outside-footer {
+  color: #c0bdca;
+}

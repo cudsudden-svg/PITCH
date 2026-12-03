@@ -25,7 +25,14 @@ const defaultCard = {
 }
 
 function cardValues(card) {
-  return { ...defaultCard, ...card }
+  const values = { ...defaultCard, ...card }
+
+  return {
+    ...values,
+    nationality: values.nationality ?? '',
+    height_cm: values.height_cm ?? '',
+    photo_url: values.photo_url ?? ''
+  }
 }
 
 function isMissingAuthSession(error) {

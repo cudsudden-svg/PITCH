@@ -5,6 +5,11 @@ import { FiUserPlus, FiClipboard, FiArchive, FiRotateCcw, FiLogOut, FiArrowLeft 
 
 const positions = ['Goalkeeper', 'Defender', 'Midfielder', 'Forward']
 
+function isMissingAuthSession(error) {
+  return error?.name === 'AuthSessionMissingError' ||
+    error?.message === 'Auth session missing!'
+}
+
 const today = () => {
   const date = new Date()
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`
@@ -130,7 +135,7 @@ export default function AdminPage({ onBack }) {
       const { data: { user: currentUser }, error: authError } =
         await supabase.auth.getUser()
 
-      if (authError) {
+      if (authError && !isMissingAuthSession(authError)) {
         setError(authError.message)
       } else if (currentUser) {
         await verifyUser(currentUser)

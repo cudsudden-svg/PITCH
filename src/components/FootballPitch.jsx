@@ -1,6 +1,6 @@
 
-import { useEffect, useState } from 'react'
-import { Canvas } from '@react-three/fiber'
+import { useEffect, useRef, useState } from 'react'
+import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { OrbitControls, Text, Billboard, Html } from '@react-three/drei'
 import { supabase, supabaseConfigError } from '../supabase'
 
@@ -103,6 +103,9 @@ function PlayerMarker({
   position,
   player,
   index,
+  mobileCardVerticalOffset,
+  mobileCardHorizontalOffset,
+  narrowMobileCardOffset,
   stats,
   statsAvailable,
   canManagePlayers,
@@ -114,6 +117,22 @@ function PlayerMarker({
   const number = player.shirt_number ?? index + 1
   const rating = stats?.averageRating
   const canMovePlayer = canManagePlayers && pitchPositionsAvailable
+  const isMobilePitch = useThree(state => state.size.width <= 720)
+  const camera = useThree(state => state.camera)
+  const cardAnchor = useRef()
+  const cameraOffset = useRef(camera.position.clone())
+
+  useFrame(({ camera }) => {
+    if (!cardAnchor.current) return
+    if (!isMobilePitch) {
+      cardAnchor.current.position.set(0, 5.1, 0)
+      return
+    }
+
+    camera.getWorldDirection(cameraOffset.current).multiplyScalar(-1.5)
+    cameraOffset.current.y += 1.85
+    cardAnchor.current.position.copy(cameraOffset.current)
+  })
 
   return (
     <group position={position}>
@@ -151,70 +170,76 @@ function PlayerMarker({
         {String(number)}
       </Text>
 
-      <Billboard position={[0, 5.1, 0]}>
-        <Html center style={{ pointerEvents: 'auto' }}>
-          <div
-            className="pitch-player-tag-wrap"
-            style={{
-              '--pitch-player-card-offset': `${position[0] * 4.5}px`,
-              '--pitch-player-card-offset-y': `${index % 2 === 0 ? -48 : 48}px`
-            }}
-          >
-            <button
-              type="button"
-              className={`pitch-player-card${moveTarget ? ' pitch-player-card-selected' : ''}`}
-              aria-label={`View ${player.name}'s player profile${canMovePlayer ? ', right-click to move' : ''}`}
-              onPointerDown={event => event.stopPropagation()}
-              onContextMenu={canMovePlayer ? event => {
-                event.preventDefault()
-                event.stopPropagation()
-                onRequestMove(player)
-              } : undefined}
-              onClick={event => {
-                event.stopPropagation()
-                onSelectPlayer(player.id)
+      <group ref={cardAnchor} position={[0, 5.1, 0]}>
+        <Billboard>
+          <Html center occlude={false} style={{ pointerEvents: 'auto' }}>
+            <div
+              className="pitch-player-tag-wrap"
+              style={{
+                '--pitch-player-card-offset': `${position[0] * 4.5}px`,
+                '--pitch-player-card-offset-mobile': `${position[0] * 0.3}px`,
+                '--pitch-player-card-offset-mobile-adjust': `${mobileCardHorizontalOffset}px`,
+                '--pitch-player-card-offset-narrow': `${narrowMobileCardOffset}px`,
+                '--pitch-player-card-offset-y': `${index % 2 === 0 ? -48 : 48}px`,
+                '--pitch-player-card-offset-y-mobile': `${mobileCardVerticalOffset}px`
               }}
             >
-              <div className="pitch-player-card-heading">
-                <div className="pitch-player-overall">
-                  <span>OVR</span>
-                  <strong>{rating == null ? '—' : rating.toFixed(1)}</strong>
-                </div>
-                <div className="pitch-player-card-name">
-                  <strong>{player.name}</strong>
-                  <span>
-                    {player.position || 'PLAYER'} · #{number}
-                  </span>
-                </div>
-              </div>
-              {statsAvailable ? (
-                <div className="pitch-player-card-stats">
-                  <span><strong>{stats?.appearances || 0}</strong><small>APP</small></span>
-                  <span><strong>{stats?.goals || 0}</strong><small>G</small></span>
-                  <span><strong>{stats?.assists || 0}</strong><small>A</small></span>
-                  <span><strong>{stats?.minutes || 0}</strong><small>MIN</small></span>
-                </div>
-              ) : (
-                <span className="pitch-player-card-unavailable">STATS UNAVAILABLE</span>
-              )}
-            </button>
-            {canMovePlayer && (
               <button
                 type="button"
-                className="pitch-player-move-button"
-                aria-label={`Move ${player.name} to a different pitch location`}
+                className={`pitch-player-card${moveTarget ? ' pitch-player-card-selected' : ''}`}
+                aria-label={`View ${player.name}'s player profile${canMovePlayer ? ', right-click to move' : ''}`}
                 onPointerDown={event => event.stopPropagation()}
-                onClick={event => {
+                onContextMenu={canMovePlayer ? event => {
+                  event.preventDefault()
                   event.stopPropagation()
                   onRequestMove(player)
+                } : undefined}
+                onClick={event => {
+                  event.stopPropagation()
+                  onSelectPlayer(player.id)
                 }}
               >
-                {moveTarget ? 'SELECT SPOT' : 'MOVE'}
+                <div className="pitch-player-card-heading">
+                  <div className="pitch-player-overall">
+                    <span>OVR</span>
+                    <strong>{rating == null ? '—' : rating.toFixed(1)}</strong>
+                  </div>
+                  <div className="pitch-player-card-name">
+                    <strong>{player.name}</strong>
+                    <span>
+                      {player.position || 'PLAYER'} · #{number}
+                    </span>
+                  </div>
+                </div>
+                {statsAvailable ? (
+                  <div className="pitch-player-card-stats">
+                    <span><strong>{stats?.appearances || 0}</strong><small>APP</small></span>
+                    <span><strong>{stats?.goals || 0}</strong><small>G</small></span>
+                    <span><strong>{stats?.assists || 0}</strong><small>A</small></span>
+                    <span><strong>{stats?.minutes || 0}</strong><small>MIN</small></span>
+                  </div>
+                ) : (
+                  <span className="pitch-player-card-unavailable">STATS UNAVAILABLE</span>
+                )}
               </button>
-            )}
-          </div>
-        </Html>
-      </Billboard>
+              {canMovePlayer && (
+                <button
+                  type="button"
+                  className="pitch-player-move-button"
+                  aria-label={`Move ${player.name} to a different pitch location`}
+                  onPointerDown={event => event.stopPropagation()}
+                  onClick={event => {
+                    event.stopPropagation()
+                    onRequestMove(player)
+                  }}
+                >
+                  {moveTarget ? 'SELECT SPOT' : 'MOVE'}
+                </button>
+              )}
+            </div>
+          </Html>
+        </Billboard>
+      </group>
 
       {/* Arms */}
       {[-1, 1].map((side) => (
@@ -311,6 +336,32 @@ function getPlayerPitchPosition(player, players) {
   return [x, 0, z]
 }
 
+function getMobileCardVerticalOffset(player, players) {
+  const group = getPositionGroup(player.position)
+  const groupPlayers = players.filter(item => getPositionGroup(item.position) === group)
+  const groupIndex = groupPlayers.findIndex(item => item.id === player.id)
+  const offsets = {
+    Goalkeeper: [-48, -4],
+    Defender: [-48, -30],
+    Midfielder: [48, 112, -73, 85],
+    Forward: [48, -46, -48]
+  }
+
+  return offsets[group]?.[groupIndex] ?? (groupIndex % 2 === 0 ? -48 : 48)
+}
+
+function getMobileCardHorizontalOffset(player, players, narrow = false) {
+  const group = getPositionGroup(player.position)
+  const groupPlayers = players.filter(item => getPositionGroup(item.position) === group)
+  const groupIndex = groupPlayers.findIndex(item => item.id === player.id)
+
+  if (group === 'Defender' && groupIndex === 1) return 18
+  if (narrow && group === 'Forward' && groupIndex === 0) return 30
+  if (narrow && group === 'Forward' && groupIndex === 1) return -8
+  if (narrow && group === 'Forward' && groupIndex === 2) return -8
+  return 0
+}
+
 function Pitch({
   players,
   playerStats,
@@ -348,6 +399,9 @@ function Pitch({
           position={getPlayerPitchPosition(player, displayedPlayers)}
           player={player}
           index={index}
+          mobileCardVerticalOffset={getMobileCardVerticalOffset(player, displayedPlayers)}
+          mobileCardHorizontalOffset={getMobileCardHorizontalOffset(player, displayedPlayers)}
+          narrowMobileCardOffset={getMobileCardHorizontalOffset(player, displayedPlayers, true)}
           stats={playerStats[player.id]}
           statsAvailable={statsAvailable}
           canManagePlayers={canManagePlayers}
@@ -512,123 +566,126 @@ export default function FootballPitch({ onSelectPlayer }) {
 
   const movingPlayer = players.find(player => player.id === movePlayerId)
 
+  function requestPlayerMove(player) {
+    setError('')
+    setMovePlayerId(player.id)
+  }
+
   return (
     <div className={`football-pitch-container${movingPlayer ? ' is-moving-player' : ''}`}>
-      {permissionError && (
-        <div className="pitch-permission-error" role="status">
-          {permissionError}
-        </div>
-      )}
+        {permissionError && (
+          <div className="pitch-permission-error" role="status">
+            {permissionError}
+          </div>
+        )}
 
-      {canManagePlayers && pitchSetupNotice && (
-        <div className="pitch-permission-error" role="status">
-          {pitchSetupNotice}
-        </div>
-      )}
+        {canManagePlayers && pitchSetupNotice && (
+          <div className="pitch-permission-error" role="status">
+            {pitchSetupNotice}
+          </div>
+        )}
 
-      {movingPlayer && (
-        <div className="pitch-move-prompt" role="status">
-          <span>
-            {savingPosition
-              ? `SAVING ${movingPlayer.name.toUpperCase()}…`
-              : `SELECT A SPOT FOR ${movingPlayer.name.toUpperCase()}`}
-          </span>
-          <button
-            type="button"
-            disabled={savingPosition}
-            onClick={() => setMovePlayerId(null)}
-          >
-            CANCEL
-          </button>
-        </div>
-      )}
+        {movingPlayer && (
+          <div className="pitch-move-prompt" role="status">
+            <span>
+              {savingPosition
+                ? `SAVING ${movingPlayer.name.toUpperCase()}…`
+                : `SELECT A SPOT FOR ${movingPlayer.name.toUpperCase()}`}
+            </span>
+            <button
+              type="button"
+              disabled={savingPosition}
+              onClick={() => setMovePlayerId(null)}
+            >
+              CANCEL
+            </button>
+          </div>
+        )}
 
-      {loading && (
-        <div style={{
-          position: 'absolute',
-          zIndex: 2,
-          top: 15,
-          left: 15,
-          color: 'white',
-          fontSize: 12
-        }}>
-          LOADING PLAYERS...
-        </div>
-      )}
+        {loading && (
+          <div style={{
+            position: 'absolute',
+            zIndex: 2,
+            top: 15,
+            left: 15,
+            color: 'white',
+            fontSize: 12
+          }}>
+            LOADING PLAYERS...
+          </div>
+        )}
 
-      {error && (
-        <div style={{
-          position: 'absolute',
-          zIndex: 2,
-          top: 15,
-          left: 15,
-          color: '#ff7777',
-          fontSize: 12
-        }}>
-          Could not load players: {error}
-        </div>
-      )}
+        {error && (
+          <div style={{
+            position: 'absolute',
+            zIndex: 2,
+            top: 15,
+            left: 15,
+            color: '#ff7777',
+            fontSize: 12
+          }}>
+            Could not load players: {error}
+          </div>
+        )}
 
-      {statsError && (
-        <div className="pitch-stats-error" role="status">
-          Could not load player stats: {statsError}
-        </div>
-      )}
+        {statsError && (
+          <div className="pitch-stats-error" role="status">
+            Could not load player stats: {statsError}
+          </div>
+        )}
 
-      {!loading && !error && players.length === 0 && (
-        <div style={{
-          position: 'absolute',
-          zIndex: 2,
-          top: 15,
-          left: 15,
-          color: 'white',
-          fontSize: 12
-        }}>
-          NO ACTIVE PLAYERS FOUND
-        </div>
-      )}
+        {!loading && !error && players.length === 0 && (
+          <div style={{
+            position: 'absolute',
+            zIndex: 2,
+            top: 15,
+            left: 15,
+            color: 'white',
+            fontSize: 12
+          }}>
+            NO ACTIVE PLAYERS FOUND
+          </div>
+        )}
 
-      <Canvas
-        camera={{
-          position: [0, 65, 85],
-          fov: 45,
-          near: 0.1,
-          far: 300
-        }}
-        dpr={2}
-        gl={{
-          antialias: true,
-          powerPreference: 'high-performance',
-          alpha: false
-        }}
-      >
-        <ambientLight intensity={1.5} />
-        <directionalLight position={[20, 30, 20]} intensity={2} />
-
-        <Pitch
-          players={players}
-          playerStats={playerStats}
-          statsAvailable={statsAvailable}
-          canManagePlayers={canManagePlayers}
-          pitchPositionsAvailable={pitchPositionsAvailable}
-          movePlayerId={movePlayerId}
-          onSelectPlayer={onSelectPlayer}
-          onRequestMove={player => {
-            setError('')
-            setMovePlayerId(player.id)
+        <Canvas
+          frameloop="demand"
+          camera={{
+            position: [0, 65, 85],
+            fov: 45,
+            near: 0.1,
+            far: 300
           }}
-          onPlacePlayer={placePlayer}
-        />
+          dpr={[1, 1.5]}
+          gl={{
+            antialias: true,
+            powerPreference: 'high-performance',
+            alpha: false
+          }}
+        >
+          <ambientLight intensity={1.5} />
+          <directionalLight position={[20, 30, 20]} intensity={2} />
 
-        <OrbitControls
-          enabled={!movePlayerId}
-          enablePan
-          enableZoom
-          minDistance={25}
-          maxDistance={150}
-          maxPolarAngle={Math.PI / 2.1}
-        />
-      </Canvas>
-    </div>
+          <Pitch
+            players={players}
+            playerStats={playerStats}
+            statsAvailable={statsAvailable}
+            canManagePlayers={canManagePlayers}
+            pitchPositionsAvailable={pitchPositionsAvailable}
+            movePlayerId={movePlayerId}
+            onSelectPlayer={onSelectPlayer}
+            onRequestMove={requestPlayerMove}
+            onPlacePlayer={placePlayer}
+          />
+
+          <OrbitControls
+            enabled={!movePlayerId}
+            enablePan
+            enableZoom
+            minDistance={25}
+            maxDistance={150}
+            maxPolarAngle={Math.PI / 2.1}
+          />
+        </Canvas>
+      </div>
   )
 }
