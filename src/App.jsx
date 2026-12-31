@@ -1,9 +1,13 @@
 
 import { useEffect, useState } from 'react'
+import { MotionConfig } from 'framer-motion'
 import './App.css'
 import { supabase, supabaseConfigError } from './supabase'
 
 import HomePage from './pages/HomePage'
+import BallonDorPage from './pages/BallonDorPage'
+import AwardNomineesPage from './pages/AwardNomineesPage'
+import AwardWrappedPage from './pages/AwardWrappedPage'
 import PlayersPage from './pages/PlayersPage'
 import MatchesPage from './pages/MatchesPage'
 import RankingsPage from './pages/RankingsPage'
@@ -109,6 +113,7 @@ export default function App() {
   const selectedPlayer = players.find(player => player.id === selectedPlayerId) || null
 
   return (
+    <MotionConfig reducedMotion="user">
     <main className="site" data-theme={theme}>
       <div className="frame">
         <header className="header">
@@ -161,6 +166,13 @@ export default function App() {
             >
               FIFA Cards
             </button>
+            <button
+              className={['awards', 'award-nominees', 'award-wrapped'].includes(page) ? 'active' : ''}
+              aria-current={['awards', 'award-nominees', 'award-wrapped'].includes(page) ? 'page' : undefined}
+              onClick={() => navigate('awards')}
+            >
+              BALLON D’OR
+            </button>
           </nav>
 
           <button
@@ -200,6 +212,17 @@ export default function App() {
         </header>
 
         {page === 'home' && <HomePage onNavigate={navigate} />}
+        {page === 'awards' && <BallonDorPage onNavigate={navigate} />}
+        {page === 'award-nominees' && (
+          <AwardNomineesPage
+            onNavigate={navigate}
+            selectedPlayerId={selectedPlayerId}
+            onChoosePlayer={() => setIdentityOpen(true)}
+          />
+        )}
+        {page === 'award-wrapped' && (
+          <AwardWrappedPage onNavigate={navigate} selectedPlayerId={selectedPlayerId} />
+        )}
         {page === 'players' && (
           <PlayersPage
             onBack={() => navigate('home')}
@@ -343,5 +366,6 @@ export default function App() {
         <span>THE GAME NEVER LIES.</span>
       </footer>
     </main>
+    </MotionConfig>
   )
 }
