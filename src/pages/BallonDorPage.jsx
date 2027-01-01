@@ -1,9 +1,8 @@
 import { motion } from 'framer-motion'
 import AwardSoundtrack from '../components/AwardSoundtrack'
 import AwardGlassDefs from '../components/AwardGlassDefs'
+import { getAwardSchedule } from '../utils/awardSchedule'
 import '../styles/awards.css'
-
-const edition = new Date().getFullYear()
 
 const sections = [
   {
@@ -33,6 +32,8 @@ const sections = [
 ]
 
 export default function BallonDorPage({ onNavigate }) {
+  const edition = getAwardSchedule().edition
+
   return (
     <section className="awards-home" aria-label="Ballon d'Or award hub">
       <AwardGlassDefs />

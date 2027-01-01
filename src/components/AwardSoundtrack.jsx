@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 
 const tracks = {
   hub: { source: '/audio/if-we-being-real.mp3', startAt: 0 },
-  wrapped: { source: '/audio/burn-this-shit-down.mp3', startAt: 171 },
-  winner: { source: '/audio/legends-never-die.mp3', startAt: 0 }
+  wrapped: { source: '/audio/burn-this-shit-down.mp3', startAt: 171 }
 }
 
 function createTrackEngine(cue, onError) {

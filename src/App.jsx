@@ -8,6 +8,7 @@ import HomePage from './pages/HomePage'
 import BallonDorPage from './pages/BallonDorPage'
 import AwardNomineesPage from './pages/AwardNomineesPage'
 import AwardWrappedPage from './pages/AwardWrappedPage'
+import { getAwardSchedule } from './utils/awardSchedule'
 import PlayersPage from './pages/PlayersPage'
 import MatchesPage from './pages/MatchesPage'
 import RankingsPage from './pages/RankingsPage'
@@ -20,6 +21,7 @@ const themeStorageKey = 'pitch-theme'
 
 export default function App() {
   const [page, setPage] = useState('home')
+  const [awardSchedule, setAwardSchedule] = useState(() => getAwardSchedule())
   const [theme, setTheme] = useState(
     () => window.localStorage.getItem(themeStorageKey) === 'dark' ? 'dark' : 'light'
   )
@@ -38,6 +40,25 @@ export default function App() {
     document.documentElement.dataset.theme = theme
     window.localStorage.setItem(themeStorageKey, theme)
   }, [theme])
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      const nextSchedule = getAwardSchedule()
+      setAwardSchedule(currentSchedule =>
+        currentSchedule.edition === nextSchedule.edition &&
+        currentSchedule.isAwardPeriod === nextSchedule.isAwardPeriod
+          ? currentSchedule
+          : nextSchedule
+      )
+      if (
+        !nextSchedule.isAwardPeriod &&
+        ['awards', 'award-nominees', 'award-wrapped'].includes(page)
+      ) {
+        setPage('home')
+      }
+    }, 1000)
+    return () => window.clearInterval(timer)
+  }, [page])
 
   useEffect(() => {
     if (!supabase) return
@@ -92,6 +113,13 @@ export default function App() {
   }, [playerRefreshCount])
 
   function navigate(destination) {
+    if (
+      ['awards', 'award-nominees', 'award-wrapped'].includes(destination) &&
+      !getAwardSchedule().isAwardPeriod
+    ) {
+      setPage('home')
+      return
+    }
     setPage(destination)
     setSettingsOpen(false)
     if (destination === 'home') {
@@ -166,13 +194,15 @@ export default function App() {
             >
               FIFA Cards
             </button>
-            <button
-              className={['awards', 'award-nominees', 'award-wrapped'].includes(page) ? 'active' : ''}
-              aria-current={['awards', 'award-nominees', 'award-wrapped'].includes(page) ? 'page' : undefined}
-              onClick={() => navigate('awards')}
-            >
-              BALLON D’OR
-            </button>
+            {awardSchedule.isAwardPeriod && (
+              <button
+                className={['awards', 'award-nominees', 'award-wrapped'].includes(page) ? 'active' : ''}
+                aria-current={['awards', 'award-nominees', 'award-wrapped'].includes(page) ? 'page' : undefined}
+                onClick={() => navigate('awards')}
+              >
+                BALLON D’OR
+              </button>
+            )}
           </nav>
 
           <button

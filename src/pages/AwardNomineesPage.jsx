@@ -1,33 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import AwardSoundtrack from '../components/AwardSoundtrack'
 import AwardGlassDefs from '../components/AwardGlassDefs'
 import { supabase, supabaseConfigError } from '../supabase'
 import awardPlayerQuote from '../utils/awardPlayerQuote'
+import { getAwardCountdown, getAwardSchedule } from '../utils/awardSchedule'
 import '../styles/awards.css'
 
-const edition = String(new Date().getFullYear())
-const votesKey = `pitch-award-votes-${edition}`
-const winnerKey = `pitch-award-winner-${edition}`
-const ceremonySeenKey = `pitch-award-ceremony-seen-${edition}`
-
-function readSavedVotes() {
+function readSavedVotes(votesKey) {
   try {
     const value = JSON.parse(localStorage.getItem(votesKey) || '[]')
     return Array.isArray(value) ? value : []
   } catch {
     return []
   }
-}
-
-function hasReachedNairobiDeadline() {
-  return millisecondsUntilNairobiDeadline() === 0
-}
-
-function millisecondsUntilNairobiDeadline() {
-  const nairobiNow = Date.now() + 3 * 60 * 60 * 1000
-  const deadline = Date.UTC(Number(edition) + 1, 0, 1)
-  return Math.max(0, deadline - nairobiNow)
 }
 
 function formatCountdown(milliseconds) {
@@ -43,21 +28,25 @@ function formatCountdown(milliseconds) {
 }
 
 export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoosePlayer }) {
+  const edition = getAwardSchedule().edition
+  const votesKey = `pitch-award-votes-${edition}`
+  const winnerKey = `pitch-award-random-winner-${edition}`
   const [players, setPlayers] = useState([])
   const [stats, setStats] = useState([])
-  const [votes, setVotes] = useState(() => readSavedVotes())
+  const [votes, setVotes] = useState(() => readSavedVotes(votesKey))
   const [winnerId, setWinnerId] = useState(() => localStorage.getItem(winnerKey) || '')
-  const [ceremonyWinnerId, setCeremonyWinnerId] = useState('')
   const [ceremonyNameVisible, setCeremonyNameVisible] = useState(false)
+  const [winnerVideoError, setWinnerVideoError] = useState(false)
+  const [winnerVideoEnded, setWinnerVideoEnded] = useState(false)
   const [pendingNomination, setPendingNomination] = useState(null)
   const [savingNomination, setSavingNomination] = useState(false)
-  const [countdown, setCountdown] = useState(() => millisecondsUntilNairobiDeadline())
-  const [finalCountdownDismissed, setFinalCountdownDismissed] = useState(false)
+  const [countdown, setCountdown] = useState(() => getAwardCountdown(Date.now(), edition))
   const [loading, setLoading] = useState(Boolean(supabase))
   const [error, setError] = useState(supabaseConfigError)
   const [sharedBallotAvailable, setSharedBallotAvailable] = useState(true)
   const [sharedBallotNotice, setSharedBallotNotice] = useState('')
   const revealStarted = useRef(false)
+  const winnerVideoRef = useRef(null)
   const savingNominationRef = useRef(false)
   const nominationDialogRef = useRef(null)
   const cancelNominationRef = useRef(null)
@@ -121,7 +110,7 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
             const databaseVotes = votesResult.data || []
             if (databaseVotes.length > 0) {
               const byVoter = new Map(databaseVotes.map(vote => [vote.voter_player_id, vote]))
-              readSavedVotes().forEach(vote => {
+              readSavedVotes(votesKey).forEach(vote => {
                 if (!byVoter.has(vote.voter_player_id)) {
                   byVoter.set(vote.voter_player_id, vote)
                 }
@@ -137,15 +126,6 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
           if (!winnerResult.error) {
             const savedWinnerId = winnerResult.data?.player_id || localStorage.getItem(winnerKey) || ''
             setWinnerId(savedWinnerId)
-            if (
-              winnerResult.data?.player_id &&
-              hasReachedNairobiDeadline() &&
-              localStorage.getItem(ceremonySeenKey) !== savedWinnerId
-            ) {
-              localStorage.setItem(ceremonySeenKey, savedWinnerId)
-              setCeremonyNameVisible(false)
-              setCeremonyWinnerId(savedWinnerId)
-            }
           } else {
             setSharedBallotAvailable(false)
             setSharedBallotNotice('Ballot storage is not set up in Supabase yet. Your selection is saved on this device; apply the award migrations to share ballots.')
@@ -166,7 +146,7 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
     }
     load()
     return () => { active = false }
-  }, [])
+  }, [edition, votesKey, winnerKey])
 
   const totals = useMemo(() => {
     const map = new Map()
@@ -204,48 +184,14 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
 
   const myNomineeId = votes.find(vote => vote.voter_player_id === selectedPlayerId)?.nominee_player_id || ''
 
-  const aiRankings = useMemo(() => {
-    return nomineeIds
-      .map(playerId => {
-        const total = totals.get(playerId) || {}
-        const votesReceived = votes.filter(vote => vote.nominee_player_id === playerId).length
-        const averageRating = total.ratedAppearances
-          ? total.ratingTotal / total.ratedAppearances
-          : 0
-        const score =
-          averageRating * 4 +
-          (Number(total.goals) || 0) * 2 +
-          (Number(total.assists) || 0) * 1.5 +
-          (Number(total.appearances) || 0) * 0.25 +
-          (Number(total.saves) || 0) * 0.1 +
-          votesReceived * 2
-        return {
-          playerId,
-          score,
-          votesReceived,
-          averageRating,
-          goals: Number(total.goals) || 0,
-          assists: Number(total.assists) || 0
-        }
-      })
-      .sort((a, b) =>
-        b.score - a.score ||
-        b.votesReceived - a.votesReceived ||
-        b.goals - a.goals ||
-        b.assists - a.assists ||
-        b.averageRating - a.averageRating
-      )
-  }, [nomineeIds, totals, votes])
-
   useEffect(() => {
     const timer = window.setInterval(() => {
-      const remaining = millisecondsUntilNairobiDeadline()
+      const remaining = getAwardCountdown(Date.now(), edition)
       setCountdown(remaining)
       if (
         remaining === 0 &&
         nomineeIds.length > 0 &&
         !winnerId &&
-        aiRankings.length > 0 &&
         !revealStarted.current
       ) {
         revealStarted.current = true
@@ -256,49 +202,43 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
               if (typeof data !== 'string') throw new Error('The award service returned no winner.')
               setWinnerId(data)
               localStorage.setItem(winnerKey, data)
-              localStorage.setItem(ceremonySeenKey, data)
               setCeremonyNameVisible(false)
-              setCeremonyWinnerId(data)
               setError('')
             })
             .catch(revealError => {
               const message = typeof revealError?.message === 'string' ? revealError.message : ''
               const awardSchemaMissing = /award_winners|reveal_ballon_dor_winner|schema cache|does not exist|not found/i.test(message)
-              if (awardSchemaMissing && aiRankings[0]) {
-                const localWinnerId = aiRankings[0].playerId
+              if (awardSchemaMissing && nomineeIds.length > 0) {
+                const localWinnerId = nomineeIds[Math.floor(Math.random() * nomineeIds.length)]
                 setWinnerId(localWinnerId)
                 localStorage.setItem(winnerKey, localWinnerId)
-                localStorage.setItem(ceremonySeenKey, localWinnerId)
                 setCeremonyNameVisible(false)
-                setCeremonyWinnerId(localWinnerId)
                 setSharedBallotAvailable(false)
-                setSharedBallotNotice('The award migration is required to lock this result for everyone. This reveal is saved on this device only.')
+                setSharedBallotNotice('The latest award migration is required to share and persist the random winner. This reveal is saved on this device only.')
               } else {
                 setError(message
-                  ? `The AI winner could not be finalized: ${message}`
-                  : 'The AI winner could not be finalized.')
+                  ? `The random winner could not be finalized: ${message}`
+                  : 'The random winner could not be finalized.')
                 revealStarted.current = false
               }
             })
         } else {
-          const playerId = aiRankings[0].playerId
+          const playerId = nomineeIds[Math.floor(Math.random() * nomineeIds.length)]
           setWinnerId(playerId)
           localStorage.setItem(winnerKey, playerId)
-          localStorage.setItem(ceremonySeenKey, playerId)
           setCeremonyNameVisible(false)
-          setCeremonyWinnerId(playerId)
           setError('')
         }
       }
     }, 1000)
     return () => window.clearInterval(timer)
-  }, [nomineeIds, winnerId, aiRankings, sharedBallotAvailable])
+  }, [edition, nomineeIds, winnerId, sharedBallotAvailable, winnerKey])
 
   useEffect(() => {
-    if (!ceremonyWinnerId) return
+    if (!winnerId || countdown !== 0) return
     const timer = window.setTimeout(() => setCeremonyNameVisible(true), 1700)
     return () => window.clearTimeout(timer)
-  }, [ceremonyWinnerId])
+  }, [countdown, winnerId])
 
   useEffect(() => {
     if (!hasPendingNomination) return
@@ -340,7 +280,7 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
       setError('Choose your player from the PITCH header before submitting your one nomination.')
       return
     }
-    if (winnerId || hasReachedNairobiDeadline()) return
+    if (winnerId || countdown <= 30 * 60 * 1000) return
     if (nomineePlayerId === myNomineeId) return
 
     setPendingNomination({
@@ -352,7 +292,7 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
 
   async function confirmNomination() {
     if (!pendingNomination || savingNomination) return
-    if (winnerId || hasReachedNairobiDeadline()) {
+    if (winnerId || countdown <= 30 * 60 * 1000) {
       setPendingNomination(null)
       return
     }
@@ -391,7 +331,7 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
     }
   }
 
-  const ceremonyWinner = players.find(player => player.id === ceremonyWinnerId)
+  const ceremonyWinner = players.find(player => player.id === (countdown === 0 ? winnerId : ''))
   const ceremonyWinnerQuote = ceremonyWinner
     ? awardPlayerQuote(ceremonyWinner, totals.get(ceremonyWinner.id))
     : ''
@@ -401,14 +341,19 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
     player => player.id === pendingNomination?.previousNomineePlayerId
   )
   const noNomineesAfterCutoff = countdown === 0 && nomineeIds.length === 0
-  const showFinalCountdown =
-    countdown > 0 &&
-    countdown <= 30_000 &&
-    !finalCountdownDismissed &&
-    !ceremonyWinner
+  const showFinalCountdown = countdown > 0 && countdown <= 30 * 60 * 1000
+  const showWinnerScreen = countdown === 0 && nomineeIds.length > 0
+
+  function replayWinnerVideo() {
+    const video = winnerVideoRef.current
+    if (!video) return
+
+    video.currentTime = 0
+    video.play().catch(() => setWinnerVideoError(true))
+  }
 
   return (
-    <section className={`awards-inner nominees-page${ceremonyWinner || noNomineesAfterCutoff ? ' is-revealing' : ''}`}>
+    <section className={`awards-inner nominees-page${showWinnerScreen || showFinalCountdown || noNomineesAfterCutoff ? ' is-revealing' : ''}`}>
       <AwardGlassDefs />
       <nav className="award-context-nav" aria-label="Ballon d'Or sections">
         <button type="button" onClick={() => onNavigate('awards')}>← AWARD HUB</button>
@@ -420,20 +365,12 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
         {showFinalCountdown && (
           <motion.div
             className="ballon-ceremony-overlay final-countdown-overlay"
-            role="dialog"
-            aria-modal="true"
+            role="status"
             aria-label="Final countdown before the Ballon d'Or reveal"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: .24 }}
-            onKeyDown={event => {
-              if (event.key === 'Escape') {
-                setFinalCountdownDismissed(true)
-              } else if (event.key === 'Tab') {
-                event.preventDefault()
-              }
-            }}
           >
             <div className="ceremony-light" aria-hidden="true" />
             <div className="ceremony-content final-countdown-content">
@@ -447,14 +384,7 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
                 {formatCountdown(countdown)}
               </strong>
               <span className="final-countdown-location">NAIROBI MIDNIGHT</span>
-              <p className="final-countdown-note">Your ballot can still be changed before the clock reaches zero.</p>
-              <button
-                type="button"
-                autoFocus
-                onClick={() => setFinalCountdownDismissed(true)}
-              >
-                EDIT YOUR BALLOT
-              </button>
+              <p className="final-countdown-note">Ballots are closed. The winner is selected at midnight.</p>
             </div>
           </motion.div>
         )}
@@ -486,7 +416,7 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
       <div className="nominee-toolbar">
         <p>
           {nomineeIds.length
-            ? 'Change your nomination anytime before midnight Nairobi time.'
+          ? 'Change your nomination before the final 30-minute countdown.'
             : 'No nominees yet. The first ballot starts the shortlist.'}
         </p>
         <div>
@@ -512,7 +442,6 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
             const isNominee = nomineeIds.includes(player.id)
             const isMyNominee = myNomineeId === player.id
             const isWinner = winnerId === player.id
-            const aiRank = aiRankings.findIndex(candidate => candidate.playerId === player.id) + 1
             const total = totals.get(player.id) || {}
             const averageRating = total.ratedAppearances
               ? total.ratingTotal / total.ratedAppearances
@@ -528,7 +457,7 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
                   className="nominee-card-action"
                   aria-label={`${isMyNominee ? 'Your current nominee' : myNomineeId ? 'Change your nominee to' : 'Nominate'} ${player.name}`}
                   aria-pressed={isMyNominee}
-                  disabled={!selectedPlayerId || Boolean(winnerId) || hasReachedNairobiDeadline() || loading || isMyNominee}
+                  disabled={!selectedPlayerId || Boolean(winnerId) || countdown <= 30 * 60 * 1000 || loading || isMyNominee}
                   onClick={() => requestNomination(player.id)}
                 />
                 <span className="nominee-select" aria-hidden="true">
@@ -552,12 +481,6 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
                   <span>#{player.shirt_number ?? '—'} / {player.position || 'PLAYER'}</span>
                   <h2>{player.name}</h2>
                   {isWinner && <b>{edition} WINNER</b>}
-                  {isNominee && !isWinner && aiRank > 0 && <b>AI RANK #{aiRank}</b>}
-                  {isNominee && aiRank > 0 && (
-                    <small className="ai-score-reasons">
-                      {aiRankings[aiRank - 1].votesReceived} votes · {total.goals || 0} goals · {averageRating?.toFixed(1) || '—'} rating
-                    </small>
-                  )}
                 </div>
                 <div className="nominee-stats">
                   <span><strong>{averageRating?.toFixed(1) || '—'}</strong><small>RATING</small></span>
@@ -576,11 +499,10 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
       )}
 
       <AnimatePresence>
-        {ceremonyWinner && (
+        {showWinnerScreen && (
           <motion.div
             className="ballon-ceremony-overlay"
-            role="dialog"
-            aria-modal="true"
+            role="region"
             aria-label={`${edition} Ballon d'Or winner reveal`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -590,44 +512,64 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
               className="ceremony-light"
             />
             <motion.div
-              className="ceremony-content"
+              className="ceremony-content ceremony-content--winner"
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: .32, ease: [0.22, 1, 0.36, 1] }}
             >
               <span className="ceremony-edition">PITCH · {edition}</span>
-              <p>THE AI-SELECTED BALLON D’OR</p>
-              <AwardSoundtrack cue="winner" />
+              <p>THE RANDOMLY SELECTED BALLON D’OR</p>
               <div className="ceremony-pedestal-stage">
-                <span className="ceremony-trophy" aria-hidden="true">✦</span>
-              {ceremonyNameVisible ? (
-                <motion.div
-                  className="ceremony-podium"
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: .32, ease: [0.22, 1, 0.36, 1] }}
-                >
-                    <div className="ceremony-podium-name">
-                      <h2>{ceremonyWinner.name}</h2>
-                      <span>WINNER · {edition}</span>
-                    </div>
-                    <div className="ceremony-podium-base" aria-hidden="true">BALLON D’OR</div>
-                </motion.div>
-              ) : (
-                <strong className="ceremony-wait">
-                  AND THE AWARD GOES TO…
-                </strong>
-              )}
+                {ceremonyWinner && ceremonyNameVisible ? (
+                  <>
+                    <video
+                      ref={winnerVideoRef}
+                      className="ceremony-winner-video"
+                      src="/video/ballon-dor-winner.mp4"
+                      autoPlay
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={`${edition} Ballon d'Or winner announcement`}
+                      onPlay={() => {
+                        setWinnerVideoEnded(false)
+                        setWinnerVideoError(false)
+                      }}
+                      onEnded={() => setWinnerVideoEnded(true)}
+                      onError={() => setWinnerVideoError(true)}
+                    />
+                    {winnerVideoEnded && (
+                      <button
+                        type="button"
+                        className="ceremony-video-replay"
+                        onClick={replayWinnerVideo}
+                      >
+                        REPLAY VIDEO
+                      </button>
+                    )}
+                  </>
+                ) : ceremonyWinner ? (
+                  <strong className="ceremony-wait">
+                    AND THE AWARD GOES TO…
+                  </strong>
+                ) : (
+                  <strong className="ceremony-wait">
+                    THE NOMINEES ARE SEALED. SELECTING THE WINNER…
+                  </strong>
+                )}
               </div>
-              {ceremonyNameVisible && (
+              {winnerVideoError && (
+                <p className="awards-status-error" role="alert">
+                  Could not load the {edition} winner announcement video.
+                </p>
+              )}
+              {ceremonyWinner && ceremonyNameVisible && (
                 <blockquote className="ceremony-quote">
                   <span>THE WINNER’S SEASON LINE</span>
                   <p>{ceremonyWinnerQuote}</p>
                 </blockquote>
               )}
-              {ceremonyNameVisible && (
-                <button type="button" onClick={() => setCeremonyWinnerId('')}>CONTINUE</button>
-              )}
+              {error && !ceremonyWinner && <p className="awards-status-error" role="alert">{error}</p>}
             </motion.div>
           </motion.div>
         )}

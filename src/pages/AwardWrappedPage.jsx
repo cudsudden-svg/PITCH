@@ -4,13 +4,10 @@ import AwardSoundtrack from '../components/AwardSoundtrack'
 import AwardGlassDefs from '../components/AwardGlassDefs'
 import { supabase } from '../supabase'
 import awardPlayerQuote from '../utils/awardPlayerQuote'
+import { getAwardSchedule } from '../utils/awardSchedule'
 import '../styles/awards.css'
 
-const edition = String(new Date().getFullYear())
-const votesKey = `pitch-award-votes-${edition}`
-const winnerKey = `pitch-award-winner-${edition}`
-
-function readSavedNominees() {
+function readSavedNominees(votesKey) {
   try {
     const votes = JSON.parse(localStorage.getItem(votesKey) || '[]')
     return Array.isArray(votes)
@@ -22,10 +19,13 @@ function readSavedNominees() {
 }
 
 export default function AwardWrappedPage({ onNavigate, selectedPlayerId }) {
+  const edition = getAwardSchedule().edition
+  const votesKey = `pitch-award-votes-${edition}`
+  const winnerKey = `pitch-award-random-winner-${edition}`
   const [slide, setSlide] = useState(0)
   const [players, setPlayers] = useState([])
   const [stats, setStats] = useState([])
-  const [nominees, setNominees] = useState(() => readSavedNominees())
+  const [nominees, setNominees] = useState(() => readSavedNominees(votesKey))
   const [winnerId, setWinnerId] = useState(() => localStorage.getItem(winnerKey) || '')
   const [loadError, setLoadError] = useState('')
 
@@ -75,7 +75,7 @@ export default function AwardWrappedPage({ onNavigate, selectedPlayerId }) {
 
     load()
     return () => { active = false }
-  }, [])
+  }, [edition])
 
   const totals = useMemo(() => {
     const map = new Map()

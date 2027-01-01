@@ -157,6 +157,7 @@
 .site .frame .awards-home .feature-header button,
 .site .frame .awards-inner .nominee-toolbar button,
 .site .frame .awards-inner .ceremony-content > button,
+.site .frame .awards-inner .ceremony-video-replay,
 .site .frame .award-wrapped .wrapped-controls button,
 .site .frame .award-wrapped .award-context-nav button,
 .site .frame .awards-inner .award-context-nav button {
@@ -196,6 +197,7 @@
 .site .frame .awards-home .feature-header button:hover:not(:disabled),
 .site .frame .awards-inner .nominee-toolbar button:hover:not(:disabled),
 .site .frame .awards-inner .ceremony-content > button:hover:not(:disabled),
+.site .frame .awards-inner .ceremony-video-replay:hover:not(:disabled),
 .site .frame .award-wrapped .wrapped-controls button:hover:not(:disabled),
 .site .frame .award-wrapped .award-context-nav button:hover:not(:disabled),
 .site .frame .awards-inner .award-context-nav button:hover:not(:disabled) {
@@ -1113,27 +1115,42 @@
   backdrop-filter: url("#award-glass-refraction") blur(16px) saturate(155%) contrast(106%);
 }
 
+.ceremony-content--winner {
+  width: min(920px, calc(100vw - 48px));
+  max-width: 920px;
+  padding: clamp(16px, 2.4vw, 28px);
+  gap: 12px;
+}
+
+.ceremony-content--winner .ceremony-pedestal-stage {
+  width: 100%;
+}
+
+.ceremony-winner-video {
+  display: block;
+  width: 100%;
+  max-height: min(60vh, 560px);
+  aspect-ratio: 16 / 9;
+  border: 1px solid rgba(255, 248, 230, .2);
+  border-radius: var(--award-r-md);
+  background: #080700;
+  object-fit: contain;
+}
+
+.ceremony-video-replay {
+  margin-top: 12px;
+}
+
+.ceremony-video-replay:focus-visible {
+  outline: 2px solid var(--award-light);
+  outline-offset: 3px;
+}
+
 .ceremony-edition {
   color: var(--award-light);
   font-size: 9px;
   font-weight: 800;
   letter-spacing: .28em;
-}
-
-.ceremony-trophy {
-  display: grid;
-  width: clamp(72px, 12vw, 124px);
-  aspect-ratio: 1;
-  margin: 26px 0 16px;
-  place-items: center;
-  border: 1px solid rgba(255, 248, 230, .52);
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, #ffd166, #b78300 72%, #765300);
-  box-shadow:
-    0 14px 28px rgba(0, 0, 0, .32),
-    inset 0 2px 0 rgba(255, 248, 230, .54);
-  color: #171303;
-  font-size: clamp(32px, 5vw, 52px);
 }
 
 .ceremony-content > p {
@@ -1147,81 +1164,6 @@
   display: grid;
   justify-items: center;
   margin-top: 10px;
-}
-
-.ceremony-trophy {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: clamp(72px, 12vw, 112px);
-  aspect-ratio: 1;
-  margin: 6px 0 -7px;
-  place-items: center;
-  border: 1px solid rgba(255, 248, 230, .55);
-  border-radius: 50%;
-  background: radial-gradient(circle at 32% 26%, #fff0b0, #d8a100 62%, #765300);
-  box-shadow:
-    0 14px 28px rgba(0, 0, 0, .38),
-    inset 0 2px 0 rgba(255, 248, 230, .52);
-  color: #171303;
-  font-size: clamp(32px, 5vw, 48px);
-}
-
-.ceremony-podium {
-  display: grid;
-  width: min(460px, 82vw);
-  justify-items: center;
-}
-
-.ceremony-podium-name {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  width: 82%;
-  justify-items: center;
-  gap: 8px;
-  padding: 18px 22px 14px;
-  border: 1px solid rgba(255, 209, 102, .58);
-  border-radius: var(--award-r-sm) var(--award-r-sm) 0 0;
-  background:
-    linear-gradient(145deg, rgba(255, 248, 230, .14), rgba(118, 83, 0, .2)),
-    rgba(23, 19, 3, .92);
-  box-shadow:
-    0 12px 24px rgba(0, 0, 0, .3),
-    inset 0 1px 0 rgba(255, 248, 230, .45);
-  text-align: center;
-}
-
-.ceremony-podium-name h2 {
-  max-width: 100%;
-  margin: 0;
-  color: var(--award-light);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: clamp(30px, 7vw, 62px);
-  font-weight: 500;
-  line-height: 1;
-  overflow-wrap: anywhere;
-}
-
-.ceremony-podium-name span {
-  color: var(--award-ink);
-  font-size: 8px;
-  font-weight: 800;
-  letter-spacing: .2em;
-}
-
-.ceremony-podium-base {
-  display: grid;
-  width: 100%;
-  min-height: 48px;
-  place-items: center;
-  clip-path: polygon(8% 0, 92% 0, 100% 100%, 0 100%);
-  background: linear-gradient(100deg, #765300, #ffd166 34%, #b78300 66%, #765300);
-  box-shadow: inset 0 2px 0 rgba(255, 248, 230, .64);
-  color: #241a05;
-  font-size: 8px;
-  font-weight: 900;
-  letter-spacing: .2em;
 }
 
 .ceremony-quote,
@@ -1245,15 +1187,6 @@
   font-family: 'Playfair Display', Georgia, serif;
   font-size: 14px;
   line-height: 1.5;
-}
-
-.ceremony-content > .award-soundtrack {
-  justify-items: center;
-  margin-top: 15px;
-}
-
-.ceremony-content > .award-soundtrack .soundtrack-error {
-  text-align: center;
 }
 
 .wrapped-player-quote {
