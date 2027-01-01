@@ -563,12 +563,6 @@ export default function AwardNomineesPage({ onNavigate, selectedPlayerId, onChoo
                   Could not load the {edition} winner announcement video.
                 </p>
               )}
-              {ceremonyWinner && ceremonyNameVisible && (
-                <blockquote className="ceremony-quote">
-                  <span>THE WINNER’S SEASON LINE</span>
-                  <p>{ceremonyWinnerQuote}</p>
-                </blockquote>
-              )}
               {error && !ceremonyWinner && <p className="awards-status-error" role="alert">{error}</p>}
             </motion.div>
           </motion.div>

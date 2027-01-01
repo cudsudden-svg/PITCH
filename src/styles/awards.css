@@ -1128,8 +1128,9 @@
 
 .ceremony-winner-video {
   display: block;
-  width: 100%;
-  max-height: min(60vh, 560px);
+  width: min(100%, 106.67vh);
+  width: min(100%, 106.67svh);
+  height: auto;
   aspect-ratio: 16 / 9;
   border: 1px solid rgba(255, 248, 230, .2);
   border-radius: var(--award-r-md);
